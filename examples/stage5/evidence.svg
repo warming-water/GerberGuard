@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="448" viewBox="0 0 1080 448" font-family="Segoe UI,Microsoft YaHei,sans-serif">
+<title>GerberGuard · 一脚方向与隔离槽对照</title>
+<rect width="1080" height="448" fill="#edf3f7"/>
+<text x="25" y="38" fill="#142f46" font-size="22" font-weight="700">GerberGuard   /   一脚方向与隔离槽对照</text>
+<text x="799" y="36" fill="#536980" font-size="15" font-weight="400">顶视坐标 · 尺寸单位 mm</text>
+<rect x="20" y="60" width="340" height="368" rx="12" fill="white"/>
+<text x="38" y="96" fill="#142f46" font-size="18" font-weight="700">U1.1   旋转对照</text>
+<rect x="370" y="60" width="340" height="368" rx="12" fill="white"/>
+<text x="388" y="96" fill="#142f46" font-size="18" font-weight="700">独立样例   /   原始槽孔</text>
+<rect x="720" y="60" width="340" height="368" rx="12" fill="white"/>
+<text x="738" y="96" fill="#142f46" font-size="18" font-weight="700">独立样例   /   缺槽对照</text>
+<path d="M60 233H320 M190 118V348" stroke="#c9d8e1" stroke-dasharray="5 4"/>
+<path d="M190 233L245.3649384548673 318.66635039435704" stroke="#00776b" stroke-width="3"/>
+<circle cx="245.3649384548673" cy="318.66635039435704" r="7" fill="#00776b"/>
+<path d="M190 233L275.66635039435704 177.6350615451327" stroke="#be3f21" stroke-width="3"/>
+<circle cx="275.66635039435704" cy="177.6350615451327" r="7" fill="#be3f21"/>
+<circle cx="190" cy="233" r="5" fill="#142f46"/>
+<text x="40" y="374" fill="#00776b" font-size="16" font-weight="600">设计角 90°   ·   一脚原位置</text>
+<text x="40" y="403" fill="#be3f21" font-size="16" font-weight="600">副本角 180°   ·   预测偏移 7.485 mm</text>
+<g transform="translate(401.25 344.0) scale(13.875 -13.875)">
+<rect x="0" y="0" width="20" height="16" fill="#e0edf1"/>
+<path d="M10.0 4.0L10.0 12.0" stroke="white" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="5" cy="8" r="1" fill="#98632b"/>
+<circle cx="15" cy="8" r="1" fill="#98632b"/>
+<polyline points="5.67372626,7.26101899 9.26101899,3.32627374 9.3460735,3.24344192 9.44034535,3.17127407 9.54250574,3.11078742 9.65111469,3.06283457 9.76464131,3.02809142 9.8814854,3.00704769 10.0,3.0 10.1185146,3.00704769 10.23535869,3.02809142 10.34888531,3.06283457 10.45749426,3.11078742 10.55965465,3.17127407 10.6539265,3.24344192 10.73898101,3.32627374 14.32627374,7.26101899" fill="none" stroke="#00776b" stroke-width="0.21621621621621623"/></g>
+<text x="465.625" y="238.0" fill="white" font-size="14" font-weight="400">A</text>
+<text x="604.375" y="238.0" fill="white" font-size="14" font-weight="400">B</text>
+<text x="390" y="374" fill="#00776b" font-size="17" font-weight="700">表面路径   12.312 mm</text>
+<text x="390" y="403" fill="#536980" font-size="15" font-weight="400">示例阈值 10 mm   ·   余量 +2.312 mm</text>
+<g transform="translate(751.25 344.0) scale(13.875 -13.875)">
+<rect x="0" y="0" width="20" height="16" fill="#e0edf1"/>
+<circle cx="5" cy="8" r="1" fill="#98632b"/>
+<circle cx="15" cy="8" r="1" fill="#98632b"/>
+<polyline points="6.0,8.0 14.0,8.0" fill="none" stroke="#be3f21" stroke-width="0.21621621621621623"/></g>
+<text x="815.625" y="238.0" fill="white" font-size="14" font-weight="400">A</text>
+<text x="954.375" y="238.0" fill="white" font-size="14" font-weight="400">B</text>
+<text x="740" y="374" fill="#be3f21" font-size="17" font-weight="700">表面路径   8.000 mm</text>
+<text x="740" y="403" fill="#536980" font-size="15" font-weight="400">示例阈值 10 mm   ·   余量 -2.000 mm</text>
+</svg>

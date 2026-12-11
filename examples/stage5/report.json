@@ -1,0 +1,4336 @@
+{
+  "schema_version": 1,
+  "pcb": "USB拓展坞PCB",
+  "verdict": "equivalent",
+  "network": {
+    "schema_version": 1,
+    "pcb": "USB拓展坞PCB",
+    "verdict": "equivalent",
+    "alignment": {
+      "mm_per_mil": 0.0254,
+      "translation_mm": [
+        0,
+        0
+      ],
+      "mirror_y": false,
+      "reference_bounds_mm": [
+        0.0,
+        -99.99989906,
+        30.00000096,
+        0.0001016
+      ],
+      "physical_bounds_mm": [
+        0.0,
+        -99.9999,
+        30.0,
+        0.0001
+      ],
+      "max_bounds_error_mm": 1.6e-06,
+      "bounds_tolerance_mm": 0.005,
+      "drill_center_tolerance_mm": 0.005
+    },
+    "summary": {
+      "pads": 106,
+      "mapped": 106,
+      "coverage_percent": 100.0,
+      "named_pads": 104,
+      "mapped_named_pads": 104,
+      "named_nets": 20,
+      "verified_nets": 20,
+      "physical_components": 22,
+      "anchored_components": 22,
+      "shorts": 0,
+      "opens": 0,
+      "unmatched": 0,
+      "ambiguous": 0,
+      "unnamed": 2
+    },
+    "shorts": [],
+    "opens": [],
+    "unmatched_pads": [],
+    "ambiguous_pads": [],
+    "unnamed_pads": [
+      "USB1.A8",
+      "USB1.B8"
+    ],
+    "unnamed_contacts": [],
+    "unanchored_components": [],
+    "networks": [
+      {
+        "net": "$1N2448",
+        "pad_count": 2,
+        "components": {
+          "C018": [
+            "LED1.2",
+            "R3.2"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "$1N802",
+        "pad_count": 2,
+        "components": {
+          "C019": [
+            "C2.1",
+            "U1.13"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "$1N825",
+        "pad_count": 2,
+        "components": {
+          "C020": [
+            "C1.1",
+            "U1.14"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "$1N903",
+        "pad_count": 2,
+        "components": {
+          "C011": [
+            "U1.15",
+            "X1.1"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "$1N907",
+        "pad_count": 2,
+        "components": {
+          "C010": [
+            "U1.16",
+            "X1.2"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "+5V",
+        "pad_count": 16,
+        "components": {
+          "C002": [
+            "C5.2",
+            "C6.2",
+            "C7.2",
+            "C8.2",
+            "C9.2",
+            "C10.2",
+            "C11.2",
+            "C12.2",
+            "C13.2",
+            "R3.1",
+            "U1.11",
+            "U2.2",
+            "USB2.1",
+            "USB3.1",
+            "USB4.1",
+            "USB5.1"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "CC1",
+        "pad_count": 2,
+        "components": {
+          "C017": [
+            "R1.1",
+            "USB1.A5"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "CC2",
+        "pad_count": 2,
+        "components": {
+          "C016": [
+            "R2.1",
+            "USB1.B5"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "DM",
+        "pad_count": 3,
+        "components": {
+          "C004": [
+            "U1.9",
+            "USB1.A7",
+            "USB1.B6"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "DM1",
+        "pad_count": 2,
+        "components": {
+          "C006": [
+            "U1.7",
+            "USB2.2"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "DM2",
+        "pad_count": 2,
+        "components": {
+          "C012": [
+            "U1.5",
+            "USB3.2"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "DM3",
+        "pad_count": 2,
+        "components": {
+          "C015": [
+            "U1.3",
+            "USB4.2"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "DM4",
+        "pad_count": 2,
+        "components": {
+          "C009": [
+            "U1.1",
+            "USB5.2"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "DP",
+        "pad_count": 3,
+        "components": {
+          "C005": [
+            "U1.10",
+            "USB1.A6",
+            "USB1.B7"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "DP1",
+        "pad_count": 2,
+        "components": {
+          "C007": [
+            "U1.8",
+            "USB2.3"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "DP2",
+        "pad_count": 2,
+        "components": {
+          "C013": [
+            "U1.6",
+            "USB3.3"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "DP3",
+        "pad_count": 2,
+        "components": {
+          "C014": [
+            "U1.4",
+            "USB4.3"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "DP4",
+        "pad_count": 2,
+        "components": {
+          "C008": [
+            "U1.2",
+            "USB5.3"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "GND",
+        "pad_count": 45,
+        "components": {
+          "C001": [
+            "C1.2",
+            "C2.2",
+            "C3.1",
+            "C4.1",
+            "C5.1",
+            "C6.1",
+            "C7.1",
+            "C8.1",
+            "C9.1",
+            "C10.1",
+            "C11.1",
+            "C12.1",
+            "C13.1",
+            "LED1.1",
+            "R1.2",
+            "R2.2",
+            "U1.12",
+            "USB1.1",
+            "USB1.2",
+            "USB1.3",
+            "USB1.4",
+            "USB1.A1",
+            "USB1.A12",
+            "USB1.B1",
+            "USB1.B12",
+            "USB2.4",
+            "USB2.5",
+            "USB2.6",
+            "USB2.7",
+            "USB2.8",
+            "USB3.4",
+            "USB3.5",
+            "USB3.6",
+            "USB3.7",
+            "USB3.8",
+            "USB4.4",
+            "USB4.5",
+            "USB4.6",
+            "USB4.7",
+            "USB4.8",
+            "USB5.4",
+            "USB5.5",
+            "USB5.6",
+            "USB5.7",
+            "USB5.8"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      },
+      {
+        "net": "VCC5V",
+        "pad_count": 7,
+        "components": {
+          "C003": [
+            "C3.2",
+            "C4.2",
+            "U2.1",
+            "USB1.A4",
+            "USB1.A9",
+            "USB1.B4",
+            "USB1.B9"
+          ]
+        },
+        "unresolved_pads": [],
+        "issues": []
+      }
+    ],
+    "pad_mappings": [
+      {
+        "pad": "C1.1",
+        "ref": "C1",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          4.39674,
+          -54.67604
+        ],
+        "net": "$1N825",
+        "status": "matched",
+        "reason": null,
+        "component": "C020",
+        "candidate_components": [
+          "C020"
+        ],
+        "islands": [
+          "T020"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C1.2",
+        "ref": "C1",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          2.39776,
+          -54.67604
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C2.1",
+        "ref": "C2",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          4.45516,
+          -52.1843
+        ],
+        "net": "$1N802",
+        "status": "matched",
+        "reason": null,
+        "component": "C019",
+        "candidate_components": [
+          "C019"
+        ],
+        "islands": [
+          "T019"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C2.2",
+        "ref": "C2",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          2.45618,
+          -52.1843
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C3.1",
+        "ref": "C3",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          10.42162,
+          -12.0396
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T002"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C3.2",
+        "ref": "C3",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          12.42314,
+          -12.0396
+        ],
+        "net": "VCC5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C003",
+        "candidate_components": [
+          "C003"
+        ],
+        "islands": [
+          "T004"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C4.1",
+        "ref": "C4",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          10.42162,
+          -15.2146
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T002"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C4.2",
+        "ref": "C4",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          12.42314,
+          -15.2146
+        ],
+        "net": "VCC5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C003",
+        "candidate_components": [
+          "C003"
+        ],
+        "islands": [
+          "T004"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C5.1",
+        "ref": "C5",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          2.42316,
+          -47.88408
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C5.2",
+        "ref": "C5",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          2.42316,
+          -49.88306
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "T003"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C6.1",
+        "ref": "C6",
+        "number": "1",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          25.91054,
+          -25.38984
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "B001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C6.2",
+        "ref": "C6",
+        "number": "2",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          25.91054,
+          -23.39086
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "B002"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C7.1",
+        "ref": "C7",
+        "number": "1",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          23.36292,
+          -25.38476
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "B001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C7.2",
+        "ref": "C7",
+        "number": "2",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          23.36292,
+          -23.38578
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "B002"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C8.1",
+        "ref": "C8",
+        "number": "1",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          26.23058,
+          -47.80026
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "B001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C8.2",
+        "ref": "C8",
+        "number": "2",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          26.23058,
+          -45.80128
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "B002"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C9.1",
+        "ref": "C9",
+        "number": "1",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          23.30196,
+          -47.80534
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "B001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C9.2",
+        "ref": "C9",
+        "number": "2",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          23.30196,
+          -45.80636
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "B002"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C10.1",
+        "ref": "C10",
+        "number": "1",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          26.07564,
+          -70.26148
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "B001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C10.2",
+        "ref": "C10",
+        "number": "2",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          26.07564,
+          -68.25996
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "B002"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C11.1",
+        "ref": "C11",
+        "number": "1",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          23.19528,
+          -70.2564
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "B001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C11.2",
+        "ref": "C11",
+        "number": "2",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          23.19528,
+          -68.25742
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "B002"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C12.1",
+        "ref": "C12",
+        "number": "1",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          26.16708,
+          -92.52712
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "B001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C12.2",
+        "ref": "C12",
+        "number": "2",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          26.16708,
+          -90.5256
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "B002"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C13.1",
+        "ref": "C13",
+        "number": "1",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          23.37308,
+          -92.52712
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "B001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "C13.2",
+        "ref": "C13",
+        "number": "2",
+        "layer": "bottom_copper",
+        "layer_id": 2,
+        "xy_mm": [
+          23.37308,
+          -90.5256
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "B002"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "LED1.1",
+        "ref": "LED1",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          14.44498,
+          -30.14472
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "LED1.2",
+        "ref": "LED1",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          14.44498,
+          -27.94508
+        ],
+        "net": "$1N2448",
+        "status": "matched",
+        "reason": null,
+        "component": "C018",
+        "candidate_components": [
+          "C018"
+        ],
+        "islands": [
+          "T018"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "R1.1",
+        "ref": "R1",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          23.00224,
+          -5.207
+        ],
+        "net": "CC1",
+        "status": "matched",
+        "reason": null,
+        "component": "C017",
+        "candidate_components": [
+          "C017"
+        ],
+        "islands": [
+          "T017"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "R1.2",
+        "ref": "R1",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          25.00376,
+          -5.207
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "R2.1",
+        "ref": "R2",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          23.00224,
+          -7.747
+        ],
+        "net": "CC2",
+        "status": "matched",
+        "reason": null,
+        "component": "C016",
+        "candidate_components": [
+          "C016"
+        ],
+        "islands": [
+          "T025"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "R2.2",
+        "ref": "R2",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          25.00376,
+          -7.747
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "R3.1",
+        "ref": "R3",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          12.42314,
+          -24.29002
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "T003"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "R3.2",
+        "ref": "R3",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          14.42466,
+          -24.29002
+        ],
+        "net": "$1N2448",
+        "status": "matched",
+        "reason": null,
+        "component": "C018",
+        "candidate_components": [
+          "C018"
+        ],
+        "islands": [
+          "T018"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.1",
+        "ref": "U1",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          13.54074,
+          -57.15
+        ],
+        "net": "DM4",
+        "status": "matched",
+        "reason": null,
+        "component": "C009",
+        "candidate_components": [
+          "C009"
+        ],
+        "islands": [
+          "T010"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.2",
+        "ref": "U1",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          13.54074,
+          -55.88
+        ],
+        "net": "DP4",
+        "status": "matched",
+        "reason": null,
+        "component": "C008",
+        "candidate_components": [
+          "C008"
+        ],
+        "islands": [
+          "T009"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.3",
+        "ref": "U1",
+        "number": "3",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          13.54074,
+          -54.61
+        ],
+        "net": "DM3",
+        "status": "matched",
+        "reason": null,
+        "component": "C015",
+        "candidate_components": [
+          "C015"
+        ],
+        "islands": [
+          "T016"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.4",
+        "ref": "U1",
+        "number": "4",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          13.54074,
+          -53.34
+        ],
+        "net": "DP3",
+        "status": "matched",
+        "reason": null,
+        "component": "C014",
+        "candidate_components": [
+          "C014"
+        ],
+        "islands": [
+          "T015"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.5",
+        "ref": "U1",
+        "number": "5",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          13.54074,
+          -52.07
+        ],
+        "net": "DM2",
+        "status": "matched",
+        "reason": null,
+        "component": "C012",
+        "candidate_components": [
+          "C012"
+        ],
+        "islands": [
+          "T013"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.6",
+        "ref": "U1",
+        "number": "6",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          13.54074,
+          -50.8
+        ],
+        "net": "DP2",
+        "status": "matched",
+        "reason": null,
+        "component": "C013",
+        "candidate_components": [
+          "C013"
+        ],
+        "islands": [
+          "T014"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.7",
+        "ref": "U1",
+        "number": "7",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          13.54074,
+          -49.53
+        ],
+        "net": "DM1",
+        "status": "matched",
+        "reason": null,
+        "component": "C006",
+        "candidate_components": [
+          "C006"
+        ],
+        "islands": [
+          "T007"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.8",
+        "ref": "U1",
+        "number": "8",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          13.54074,
+          -48.26
+        ],
+        "net": "DP1",
+        "status": "matched",
+        "reason": null,
+        "component": "C007",
+        "candidate_components": [
+          "C007"
+        ],
+        "islands": [
+          "T008"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.9",
+        "ref": "U1",
+        "number": "9",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          7.79526,
+          -48.26
+        ],
+        "net": "DM",
+        "status": "matched",
+        "reason": null,
+        "component": "C004",
+        "candidate_components": [
+          "C004"
+        ],
+        "islands": [
+          "T005"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.10",
+        "ref": "U1",
+        "number": "10",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          7.79526,
+          -49.53
+        ],
+        "net": "DP",
+        "status": "matched",
+        "reason": null,
+        "component": "C005",
+        "candidate_components": [
+          "C005"
+        ],
+        "islands": [
+          "T006"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.11",
+        "ref": "U1",
+        "number": "11",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          7.79526,
+          -50.8
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "T003"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.12",
+        "ref": "U1",
+        "number": "12",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          7.79526,
+          -52.07
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.13",
+        "ref": "U1",
+        "number": "13",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          7.79526,
+          -53.34
+        ],
+        "net": "$1N802",
+        "status": "matched",
+        "reason": null,
+        "component": "C019",
+        "candidate_components": [
+          "C019"
+        ],
+        "islands": [
+          "T019"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.14",
+        "ref": "U1",
+        "number": "14",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          7.79526,
+          -54.61
+        ],
+        "net": "$1N825",
+        "status": "matched",
+        "reason": null,
+        "component": "C020",
+        "candidate_components": [
+          "C020"
+        ],
+        "islands": [
+          "T020"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.15",
+        "ref": "U1",
+        "number": "15",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          7.79526,
+          -55.88
+        ],
+        "net": "$1N903",
+        "status": "matched",
+        "reason": null,
+        "component": "C011",
+        "candidate_components": [
+          "C011"
+        ],
+        "islands": [
+          "T012"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U1.16",
+        "ref": "U1",
+        "number": "16",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          7.79526,
+          -57.15
+        ],
+        "net": "$1N907",
+        "status": "matched",
+        "reason": null,
+        "component": "C010",
+        "candidate_components": [
+          "C010"
+        ],
+        "islands": [
+          "T011"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U2.1",
+        "ref": "U2",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          12.43838,
+          -18.25752
+        ],
+        "net": "VCC5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C003",
+        "candidate_components": [
+          "C003"
+        ],
+        "islands": [
+          "T004"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "U2.2",
+        "ref": "U2",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          12.43838,
+          -21.14804
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "T003"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.1",
+        "ref": "USB1",
+        "number": "1",
+        "layer": "multilayer",
+        "layer_id": 12,
+        "xy_mm": [
+          19.30654,
+          -6.0833
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "B001",
+          "T001"
+        ],
+        "drill_indices": [
+          80
+        ],
+        "drill_center_error_mm": [
+          0.000682495
+        ]
+      },
+      {
+        "pad": "USB1.2",
+        "ref": "USB1",
+        "number": "2",
+        "layer": "multilayer",
+        "layer_id": 12,
+        "xy_mm": [
+          10.66546,
+          -6.0833
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "B001",
+          "T002"
+        ],
+        "drill_indices": [
+          79
+        ],
+        "drill_center_error_mm": [
+          0.000722011
+        ]
+      },
+      {
+        "pad": "USB1.3",
+        "ref": "USB1",
+        "number": "3",
+        "layer": "multilayer",
+        "layer_id": 12,
+        "xy_mm": [
+          19.30654,
+          -1.90246
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "B001",
+          "T001"
+        ],
+        "drill_indices": [
+          77
+        ],
+        "drill_center_error_mm": [
+          0.000670075
+        ]
+      },
+      {
+        "pad": "USB1.4",
+        "ref": "USB1",
+        "number": "4",
+        "layer": "multilayer",
+        "layer_id": 12,
+        "xy_mm": [
+          10.66546,
+          -1.90246
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "B001",
+          "T001"
+        ],
+        "drill_indices": [
+          78
+        ],
+        "drill_center_error_mm": [
+          0.000710282
+        ]
+      },
+      {
+        "pad": "USB1.A1",
+        "ref": "USB1",
+        "number": "A1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          18.33626,
+          -6.73354
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.A4",
+        "ref": "USB1",
+        "number": "A4",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          17.53616,
+          -6.73354
+        ],
+        "net": "VCC5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C003",
+        "candidate_components": [
+          "C003"
+        ],
+        "islands": [
+          "T004"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.A5",
+        "ref": "USB1",
+        "number": "A5",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          16.23568,
+          -6.73354
+        ],
+        "net": "CC1",
+        "status": "matched",
+        "reason": null,
+        "component": "C017",
+        "candidate_components": [
+          "C017"
+        ],
+        "islands": [
+          "T017"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.A6",
+        "ref": "USB1",
+        "number": "A6",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          15.23492,
+          -6.73354
+        ],
+        "net": "DP",
+        "status": "matched",
+        "reason": null,
+        "component": "C005",
+        "candidate_components": [
+          "C005"
+        ],
+        "islands": [
+          "T006"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.A7",
+        "ref": "USB1",
+        "number": "A7",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          14.73708,
+          -6.73354
+        ],
+        "net": "DM",
+        "status": "matched",
+        "reason": null,
+        "component": "C004",
+        "candidate_components": [
+          "C004"
+        ],
+        "islands": [
+          "T005"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.A8",
+        "ref": "USB1",
+        "number": "A8",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          13.73632,
+          -6.73354
+        ],
+        "net": null,
+        "status": "matched",
+        "reason": null,
+        "component": "C022",
+        "candidate_components": [
+          "C022"
+        ],
+        "islands": [
+          "T028"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.A9",
+        "ref": "USB1",
+        "number": "A9",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          12.43584,
+          -6.73354
+        ],
+        "net": "VCC5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C003",
+        "candidate_components": [
+          "C003"
+        ],
+        "islands": [
+          "T004"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.A12",
+        "ref": "USB1",
+        "number": "A12",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          11.63574,
+          -6.73354
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T002"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.B1",
+        "ref": "USB1",
+        "number": "B1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          11.93546,
+          -6.73354
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T002"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.B4",
+        "ref": "USB1",
+        "number": "B4",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          12.73556,
+          -6.73354
+        ],
+        "net": "VCC5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C003",
+        "candidate_components": [
+          "C003"
+        ],
+        "islands": [
+          "T004"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.B5",
+        "ref": "USB1",
+        "number": "B5",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          13.23594,
+          -6.73354
+        ],
+        "net": "CC2",
+        "status": "matched",
+        "reason": null,
+        "component": "C016",
+        "candidate_components": [
+          "C016"
+        ],
+        "islands": [
+          "T026"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.B6",
+        "ref": "USB1",
+        "number": "B6",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          14.2367,
+          -6.73354
+        ],
+        "net": "DM",
+        "status": "matched",
+        "reason": null,
+        "component": "C004",
+        "candidate_components": [
+          "C004"
+        ],
+        "islands": [
+          "T005"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.B7",
+        "ref": "USB1",
+        "number": "B7",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          15.7353,
+          -6.73354
+        ],
+        "net": "DP",
+        "status": "matched",
+        "reason": null,
+        "component": "C005",
+        "candidate_components": [
+          "C005"
+        ],
+        "islands": [
+          "T006"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.B8",
+        "ref": "USB1",
+        "number": "B8",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          16.73606,
+          -6.73354
+        ],
+        "net": null,
+        "status": "matched",
+        "reason": null,
+        "component": "C021",
+        "candidate_components": [
+          "C021"
+        ],
+        "islands": [
+          "T027"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.B9",
+        "ref": "USB1",
+        "number": "B9",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          17.23644,
+          -6.73354
+        ],
+        "net": "VCC5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C003",
+        "candidate_components": [
+          "C003"
+        ],
+        "islands": [
+          "T004"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB1.B12",
+        "ref": "USB1",
+        "number": "B12",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          18.03654,
+          -6.73354
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB2.1",
+        "ref": "USB2",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -22.39772
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "T024"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB2.2",
+        "ref": "USB2",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -19.89582
+        ],
+        "net": "DM1",
+        "status": "matched",
+        "reason": null,
+        "component": "C006",
+        "candidate_components": [
+          "C006"
+        ],
+        "islands": [
+          "T007"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB2.3",
+        "ref": "USB2",
+        "number": "3",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -17.89684
+        ],
+        "net": "DP1",
+        "status": "matched",
+        "reason": null,
+        "component": "C007",
+        "candidate_components": [
+          "C007"
+        ],
+        "islands": [
+          "T008"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB2.4",
+        "ref": "USB2",
+        "number": "4",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -15.39748
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB2.5",
+        "ref": "USB2",
+        "number": "5",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          22.33422,
+          -26.52268
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB2.6",
+        "ref": "USB2",
+        "number": "6",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          28.4353,
+          -26.52268
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB2.7",
+        "ref": "USB2",
+        "number": "7",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          28.4353,
+          -11.27252
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB2.8",
+        "ref": "USB2",
+        "number": "8",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          22.33422,
+          -11.27252
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB3.1",
+        "ref": "USB3",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -44.67352
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "T023"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB3.2",
+        "ref": "USB3",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -42.17416
+        ],
+        "net": "DM2",
+        "status": "matched",
+        "reason": null,
+        "component": "C012",
+        "candidate_components": [
+          "C012"
+        ],
+        "islands": [
+          "T013"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB3.3",
+        "ref": "USB3",
+        "number": "3",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -40.17264
+        ],
+        "net": "DP2",
+        "status": "matched",
+        "reason": null,
+        "component": "C013",
+        "candidate_components": [
+          "C013"
+        ],
+        "islands": [
+          "T014"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB3.4",
+        "ref": "USB3",
+        "number": "4",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -37.67328
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB3.5",
+        "ref": "USB3",
+        "number": "5",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          22.33422,
+          -48.79848
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB3.6",
+        "ref": "USB3",
+        "number": "6",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          28.4353,
+          -48.79848
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB3.7",
+        "ref": "USB3",
+        "number": "7",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          28.4353,
+          -33.54832
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB3.8",
+        "ref": "USB3",
+        "number": "8",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          22.33422,
+          -33.54832
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB4.1",
+        "ref": "USB4",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -66.94932
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "T022"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB4.2",
+        "ref": "USB4",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -64.44996
+        ],
+        "net": "DM3",
+        "status": "matched",
+        "reason": null,
+        "component": "C015",
+        "candidate_components": [
+          "C015"
+        ],
+        "islands": [
+          "T016"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB4.3",
+        "ref": "USB4",
+        "number": "3",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -62.44844
+        ],
+        "net": "DP3",
+        "status": "matched",
+        "reason": null,
+        "component": "C014",
+        "candidate_components": [
+          "C014"
+        ],
+        "islands": [
+          "T015"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB4.4",
+        "ref": "USB4",
+        "number": "4",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -59.94908
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB4.5",
+        "ref": "USB4",
+        "number": "5",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          22.33422,
+          -71.07428
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB4.6",
+        "ref": "USB4",
+        "number": "6",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          28.4353,
+          -71.07428
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB4.7",
+        "ref": "USB4",
+        "number": "7",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          28.4353,
+          -55.82412
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB4.8",
+        "ref": "USB4",
+        "number": "8",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          22.33422,
+          -55.82412
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB5.1",
+        "ref": "USB5",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -89.22512
+        ],
+        "net": "+5V",
+        "status": "matched",
+        "reason": null,
+        "component": "C002",
+        "candidate_components": [
+          "C002"
+        ],
+        "islands": [
+          "T021"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB5.2",
+        "ref": "USB5",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -86.72576
+        ],
+        "net": "DM4",
+        "status": "matched",
+        "reason": null,
+        "component": "C009",
+        "candidate_components": [
+          "C009"
+        ],
+        "islands": [
+          "T010"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB5.3",
+        "ref": "USB5",
+        "number": "3",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -84.72424
+        ],
+        "net": "DP4",
+        "status": "matched",
+        "reason": null,
+        "component": "C008",
+        "candidate_components": [
+          "C008"
+        ],
+        "islands": [
+          "T009"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB5.4",
+        "ref": "USB5",
+        "number": "4",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          20.33524,
+          -82.22488
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB5.5",
+        "ref": "USB5",
+        "number": "5",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          22.33422,
+          -93.35008
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB5.6",
+        "ref": "USB5",
+        "number": "6",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          28.4353,
+          -93.35008
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB5.7",
+        "ref": "USB5",
+        "number": "7",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          28.4353,
+          -78.09992
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "USB5.8",
+        "ref": "USB5",
+        "number": "8",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          22.33422,
+          -78.09992
+        ],
+        "net": "GND",
+        "status": "matched",
+        "reason": null,
+        "component": "C001",
+        "candidate_components": [
+          "C001"
+        ],
+        "islands": [
+          "T001"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "X1.1",
+        "ref": "X1",
+        "number": "1",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          3.556,
+          -59.54522
+        ],
+        "net": "$1N903",
+        "status": "matched",
+        "reason": null,
+        "component": "C011",
+        "candidate_components": [
+          "C011"
+        ],
+        "islands": [
+          "T012"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      },
+      {
+        "pad": "X1.2",
+        "ref": "X1",
+        "number": "2",
+        "layer": "top_copper",
+        "layer_id": 1,
+        "xy_mm": [
+          3.556,
+          -63.64478
+        ],
+        "net": "$1N907",
+        "status": "matched",
+        "reason": null,
+        "component": "C010",
+        "candidate_components": [
+          "C010"
+        ],
+        "islands": [
+          "T011"
+        ],
+        "drill_indices": [],
+        "drill_center_error_mm": []
+      }
+    ]
+  },
+  "assembly": {
+    "verdict": "equivalent",
+    "xy_tolerance_mm": 0.005,
+    "angle_tolerance_deg": 0.1,
+    "parts": 25,
+    "rows": 25,
+    "matched": 25,
+    "pin1_checked": 25,
+    "rotation_errors": [],
+    "different": [],
+    "unresolved": [],
+    "missing": [],
+    "extra": [],
+    "checks": [
+      {
+        "ref": "C1",
+        "side": "T",
+        "expected_deg": 180.0,
+        "cpl": {
+          "line": 2,
+          "side": "T",
+          "rotation_deg": 180.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            3.397,
+            -54.677
+          ],
+          "mid_mm": [
+            3.397,
+            -54.677
+          ],
+          "pad_mm": [
+            4.397,
+            -54.677
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          3.3967801,
+          -54.67683502
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C1.1",
+          "expected_mm": [
+            4.39674,
+            -54.67604
+          ],
+          "recorded_mm": [
+            4.397,
+            -54.677
+          ],
+          "recorded_error_mm": 0.000994585,
+          "recorded_delta_deg": -0.045553108,
+          "expected_direction_deg": 0.045553108,
+          "projected_mm": [
+            4.3969599,
+            -54.67620498
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000274908
+        }
+      },
+      {
+        "ref": "C2",
+        "side": "T",
+        "expected_deg": 180.0,
+        "cpl": {
+          "line": 3,
+          "side": "T",
+          "rotation_deg": 180.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            3.456,
+            -52.184
+          ],
+          "mid_mm": [
+            3.456,
+            -52.184
+          ],
+          "pad_mm": [
+            4.456,
+            -52.184
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          3.45597988,
+          -52.1844016
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C2.1",
+          "expected_mm": [
+            4.45516,
+            -52.1843
+          ],
+          "recorded_mm": [
+            4.456,
+            -52.184
+          ],
+          "recorded_error_mm": 0.000891964,
+          "recorded_delta_deg": -0.005826028,
+          "expected_direction_deg": 0.005826028,
+          "projected_mm": [
+            4.45518012,
+            -52.1838984
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000402104
+        }
+      },
+      {
+        "ref": "C3",
+        "side": "T",
+        "expected_deg": 0.0,
+        "cpl": {
+          "line": 4,
+          "side": "T",
+          "rotation_deg": 0.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            11.423,
+            -12.039
+          ],
+          "mid_mm": [
+            11.423,
+            -12.039
+          ],
+          "pad_mm": [
+            10.423,
+            -12.039
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          11.4225705,
+          -12.0394984
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C3.1",
+          "expected_mm": [
+            10.42162,
+            -12.0396
+          ],
+          "recorded_mm": [
+            10.423,
+            -12.039
+          ],
+          "recorded_error_mm": 0.001504792,
+          "recorded_delta_deg": -0.005815723,
+          "expected_direction_deg": -179.994184277,
+          "projected_mm": [
+            10.4220495,
+            -12.0391016
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000657931
+        }
+      },
+      {
+        "ref": "C4",
+        "side": "T",
+        "expected_deg": 0.0,
+        "cpl": {
+          "line": 5,
+          "side": "T",
+          "rotation_deg": 0.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            11.423,
+            -15.214
+          ],
+          "mid_mm": [
+            11.423,
+            -15.214
+          ],
+          "pad_mm": [
+            10.423,
+            -15.214
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          11.4225705,
+          -15.2144984
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C4.1",
+          "expected_mm": [
+            10.42162,
+            -15.2146
+          ],
+          "recorded_mm": [
+            10.423,
+            -15.214
+          ],
+          "recorded_error_mm": 0.001504792,
+          "recorded_delta_deg": -0.005815723,
+          "expected_direction_deg": -179.994184277,
+          "projected_mm": [
+            10.4220495,
+            -15.2141016
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000657931
+        }
+      },
+      {
+        "ref": "C5",
+        "side": "T",
+        "expected_deg": 270.0,
+        "cpl": {
+          "line": 6,
+          "side": "T",
+          "rotation_deg": 270.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            2.424,
+            -48.884
+          ],
+          "mid_mm": [
+            2.424,
+            -48.884
+          ],
+          "pad_mm": [
+            2.424,
+            -47.884
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          2.42397788,
+          -48.8837986
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C5.1",
+          "expected_mm": [
+            2.42316,
+            -47.88408
+          ],
+          "recorded_mm": [
+            2.424,
+            -47.884
+          ],
+          "recorded_error_mm": 0.000843801,
+          "recorded_delta_deg": -0.046874252,
+          "expected_direction_deg": 90.046874252,
+          "projected_mm": [
+            2.42318212,
+            -47.8842814
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000202611
+        }
+      },
+      {
+        "ref": "C6",
+        "side": "B",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 7,
+          "side": "B",
+          "rotation_deg": 90.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            25.91,
+            -24.39
+          ],
+          "mid_mm": [
+            25.91,
+            -24.39
+          ],
+          "pad_mm": [
+            25.91,
+            -25.39
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          25.9099939,
+          -24.3899944
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C6.1",
+          "expected_mm": [
+            25.91054,
+            -25.38984
+          ],
+          "recorded_mm": [
+            25.91,
+            -25.39
+          ],
+          "recorded_error_mm": 0.000563205,
+          "recorded_delta_deg": -0.031294054,
+          "expected_direction_deg": -89.968705946,
+          "projected_mm": [
+            25.9105461,
+            -25.3898456
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 8.281e-06
+        }
+      },
+      {
+        "ref": "C7",
+        "side": "B",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 8,
+          "side": "B",
+          "rotation_deg": 90.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            23.362,
+            -24.386
+          ],
+          "mid_mm": [
+            23.362,
+            -24.386
+          ],
+          "pad_mm": [
+            23.362,
+            -25.386
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          23.3620056,
+          -24.3859939
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C7.1",
+          "expected_mm": [
+            23.36292,
+            -25.38476
+          ],
+          "recorded_mm": [
+            23.362,
+            -25.386
+          ],
+          "recorded_error_mm": 0.001544021,
+          "recorded_delta_deg": -0.052455972,
+          "expected_direction_deg": -89.947544028,
+          "projected_mm": [
+            23.3629144,
+            -25.3847661
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 8.281e-06
+        }
+      },
+      {
+        "ref": "C8",
+        "side": "B",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 9,
+          "side": "B",
+          "rotation_deg": 90.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            26.231,
+            -46.801
+          ],
+          "mid_mm": [
+            26.231,
+            -46.801
+          ],
+          "pad_mm": [
+            26.231,
+            -47.801
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          26.2314944,
+          -46.8014939
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C8.1",
+          "expected_mm": [
+            26.23058,
+            -47.80026
+          ],
+          "recorded_mm": [
+            26.231,
+            -47.801
+          ],
+          "recorded_error_mm": 0.000850882,
+          "recorded_delta_deg": 0.052455972,
+          "expected_direction_deg": -90.052455972,
+          "projected_mm": [
+            26.2300856,
+            -47.7997661
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000698834
+        }
+      },
+      {
+        "ref": "C9",
+        "side": "B",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 10,
+          "side": "B",
+          "rotation_deg": 90.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            23.303,
+            -46.805
+          ],
+          "mid_mm": [
+            23.303,
+            -46.805
+          ],
+          "pad_mm": [
+            23.303,
+            -47.805
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          23.3025061,
+          -46.8054944
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C9.1",
+          "expected_mm": [
+            23.30196,
+            -47.80534
+          ],
+          "recorded_mm": [
+            23.303,
+            -47.805
+          ],
+          "recorded_error_mm": 0.001094166,
+          "recorded_delta_deg": 0.031294054,
+          "expected_direction_deg": -90.031294054,
+          "projected_mm": [
+            23.3024539,
+            -47.8048456
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000698834
+        }
+      },
+      {
+        "ref": "C10",
+        "side": "B",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 11,
+          "side": "B",
+          "rotation_deg": 90.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            26.076,
+            -69.26
+          ],
+          "mid_mm": [
+            26.076,
+            -69.26
+          ],
+          "pad_mm": [
+            26.076,
+            -70.26
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          26.076402,
+          -69.2604025
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C10.1",
+          "expected_mm": [
+            26.07564,
+            -70.26148
+          ],
+          "recorded_mm": [
+            26.076,
+            -70.26
+          ],
+          "recorded_error_mm": 0.001523155,
+          "recorded_delta_deg": 0.043612383,
+          "expected_direction_deg": -90.043612383,
+          "projected_mm": [
+            26.075238,
+            -70.2610775
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000568868
+        }
+      },
+      {
+        "ref": "C11",
+        "side": "B",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 12,
+          "side": "B",
+          "rotation_deg": 90.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            23.196,
+            -69.256
+          ],
+          "mid_mm": [
+            23.196,
+            -69.256
+          ],
+          "pad_mm": [
+            23.196,
+            -70.256
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          23.1955975,
+          -69.256402
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C11.1",
+          "expected_mm": [
+            23.19528,
+            -70.2564
+          ],
+          "recorded_mm": [
+            23.196,
+            -70.256
+          ],
+          "recorded_error_mm": 0.00082365,
+          "recorded_delta_deg": 0.018191446,
+          "expected_direction_deg": -90.018191446,
+          "projected_mm": [
+            23.1956825,
+            -70.255998
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000568868
+        }
+      },
+      {
+        "ref": "C12",
+        "side": "B",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 13,
+          "side": "B",
+          "rotation_deg": 90.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            26.166,
+            -91.527
+          ],
+          "mid_mm": [
+            26.166,
+            -91.527
+          ],
+          "pad_mm": [
+            26.166,
+            -92.527
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          26.1660005,
+          -91.5268045
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C12.1",
+          "expected_mm": [
+            26.16708,
+            -92.52712
+          ],
+          "recorded_mm": [
+            26.166,
+            -92.527
+          ],
+          "recorded_error_mm": 0.001086646,
+          "recorded_delta_deg": -0.061831262,
+          "expected_direction_deg": -89.938168738,
+          "projected_mm": [
+            26.1670795,
+            -92.5273155
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000195501
+        }
+      },
+      {
+        "ref": "C13",
+        "side": "B",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 14,
+          "side": "B",
+          "rotation_deg": 90.0,
+          "footprint": "C0805",
+          "ref_mm": [
+            23.372,
+            -91.527
+          ],
+          "mid_mm": [
+            23.372,
+            -91.527
+          ],
+          "pad_mm": [
+            23.372,
+            -92.527
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          23.3720005,
+          -91.5268045
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "C13.1",
+          "expected_mm": [
+            23.37308,
+            -92.52712
+          ],
+          "recorded_mm": [
+            23.372,
+            -92.527
+          ],
+          "recorded_error_mm": 0.001086646,
+          "recorded_delta_deg": -0.061831262,
+          "expected_direction_deg": -89.938168738,
+          "projected_mm": [
+            23.3730795,
+            -92.5273155
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000195501
+        }
+      },
+      {
+        "ref": "LED1",
+        "side": "T",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 15,
+          "side": "T",
+          "rotation_deg": 90.0,
+          "footprint": "LED_0805",
+          "ref_mm": [
+            14.449,
+            -28.995
+          ],
+          "mid_mm": [
+            14.444,
+            -29.045
+          ],
+          "pad_mm": [
+            14.444,
+            -30.145
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          14.4491329,
+          -28.9951795
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "LED1.1",
+          "expected_mm": [
+            14.44498,
+            -30.14472
+          ],
+          "recorded_mm": [
+            14.444,
+            -30.145
+          ],
+          "recorded_error_mm": 0.001019215,
+          "recorded_delta_deg": -0.042121194,
+          "expected_direction_deg": -90.206989321,
+          "projected_mm": [
+            14.4448471,
+            -30.1445405
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000223344
+        }
+      },
+      {
+        "ref": "R1",
+        "side": "T",
+        "expected_deg": 0.0,
+        "cpl": {
+          "line": 16,
+          "side": "T",
+          "rotation_deg": 0.0,
+          "footprint": "R0805",
+          "ref_mm": [
+            24.003,
+            -5.207
+          ],
+          "mid_mm": [
+            24.003,
+            -5.207
+          ],
+          "pad_mm": [
+            23.003,
+            -5.207
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          24.003,
+          -5.207
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "R1.1",
+          "expected_mm": [
+            23.00224,
+            -5.207
+          ],
+          "recorded_mm": [
+            23.003,
+            -5.207
+          ],
+          "recorded_error_mm": 0.00076,
+          "recorded_delta_deg": 0.0,
+          "expected_direction_deg": 180.0,
+          "projected_mm": [
+            23.00224,
+            -5.207
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.0
+        }
+      },
+      {
+        "ref": "R2",
+        "side": "T",
+        "expected_deg": 0.0,
+        "cpl": {
+          "line": 17,
+          "side": "T",
+          "rotation_deg": 0.0,
+          "footprint": "R0805",
+          "ref_mm": [
+            24.003,
+            -7.747
+          ],
+          "mid_mm": [
+            24.003,
+            -7.747
+          ],
+          "pad_mm": [
+            23.003,
+            -7.747
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          24.003,
+          -7.747
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "R2.1",
+          "expected_mm": [
+            23.00224,
+            -7.747
+          ],
+          "recorded_mm": [
+            23.003,
+            -7.747
+          ],
+          "recorded_error_mm": 0.00076,
+          "recorded_delta_deg": 0.0,
+          "expected_direction_deg": 180.0,
+          "projected_mm": [
+            23.00224,
+            -7.747
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.0
+        }
+      },
+      {
+        "ref": "R3",
+        "side": "T",
+        "expected_deg": 0.0,
+        "cpl": {
+          "line": 18,
+          "side": "T",
+          "rotation_deg": 0.0,
+          "footprint": "R0805",
+          "ref_mm": [
+            13.424,
+            -24.289
+          ],
+          "mid_mm": [
+            13.424,
+            -24.289
+          ],
+          "pad_mm": [
+            12.424,
+            -24.289
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          13.42404478,
+          -24.2888516
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "R3.1",
+          "expected_mm": [
+            12.42314,
+            -24.29002
+          ],
+          "recorded_mm": [
+            12.424,
+            -24.289
+          ],
+          "recorded_error_mm": 0.001334166,
+          "recorded_delta_deg": -0.066883843,
+          "expected_direction_deg": -179.933116157,
+          "projected_mm": [
+            12.42309522,
+            -24.2901684
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000155009
+        }
+      },
+      {
+        "ref": "U1",
+        "side": "T",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 19,
+          "side": "T",
+          "rotation_deg": 90.0,
+          "footprint": "SOP-16_L10.0-W3.9-P1.27-LS6.0-BL",
+          "ref_mm": [
+            10.668,
+            -52.705
+          ],
+          "mid_mm": [
+            10.668,
+            -52.705
+          ],
+          "pad_mm": [
+            13.54,
+            -57.15
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          10.668,
+          -52.705
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "U1.1",
+          "expected_mm": [
+            13.54074,
+            -57.15
+          ],
+          "recorded_mm": [
+            13.54,
+            -57.15
+          ],
+          "recorded_error_mm": 0.00074,
+          "recorded_delta_deg": -0.006728771,
+          "expected_direction_deg": -57.125991293,
+          "projected_mm": [
+            13.54074,
+            -57.15
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.0
+        }
+      },
+      {
+        "ref": "U2",
+        "side": "T",
+        "expected_deg": 270.0,
+        "cpl": {
+          "line": 20,
+          "side": "T",
+          "rotation_deg": 270.0,
+          "footprint": "F1206",
+          "ref_mm": [
+            12.439,
+            -19.702
+          ],
+          "mid_mm": [
+            12.439,
+            -19.702
+          ],
+          "pad_mm": [
+            12.439,
+            -18.257
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          12.43928678,
+          -19.7019926
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "U2.1",
+          "expected_mm": [
+            12.43838,
+            -18.25752
+          ],
+          "recorded_mm": [
+            12.439,
+            -18.257
+          ],
+          "recorded_error_mm": 0.000809197,
+          "recorded_delta_deg": -0.03596791,
+          "expected_direction_deg": 90.03596791,
+          "projected_mm": [
+            12.43809322,
+            -18.2575274
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.000286875
+        }
+      },
+      {
+        "ref": "USB1",
+        "side": "T",
+        "expected_deg": 180.0,
+        "cpl": {
+          "line": 21,
+          "side": "T",
+          "rotation_deg": 180.0,
+          "footprint": "USB-C-SMD_KH-TYPE-C-16P",
+          "ref_mm": [
+            14.986,
+            -4.318
+          ],
+          "mid_mm": [
+            14.986,
+            -4.318
+          ],
+          "pad_mm": [
+            19.306,
+            -6.083
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          14.986,
+          -4.318
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "USB1.1",
+          "expected_mm": [
+            19.30654,
+            -6.0833
+          ],
+          "recorded_mm": [
+            19.306,
+            -6.083
+          ],
+          "recorded_error_mm": 0.000617738,
+          "recorded_delta_deg": 0.000902033,
+          "expected_direction_deg": -22.224099332,
+          "projected_mm": [
+            19.30654,
+            -6.0833
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.0
+        }
+      },
+      {
+        "ref": "USB2",
+        "side": "T",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 22,
+          "side": "T",
+          "rotation_deg": 90.0,
+          "footprint": "USB-A-SMD_WT_C9900004571",
+          "ref_mm": [
+            24.384,
+            -18.897
+          ],
+          "mid_mm": [
+            24.384,
+            -18.897
+          ],
+          "pad_mm": [
+            20.334,
+            -22.397
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          24.384,
+          -18.89670592
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "USB2.1",
+          "expected_mm": [
+            20.33524,
+            -22.39772
+          ],
+          "recorded_mm": [
+            20.334,
+            -22.397
+          ],
+          "recorded_error_mm": 0.001433876,
+          "recorded_delta_deg": -0.016892197,
+          "expected_direction_deg": -139.149612688,
+          "projected_mm": [
+            20.33524,
+            -22.39801408
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.00029408
+        }
+      },
+      {
+        "ref": "USB3",
+        "side": "T",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 23,
+          "side": "T",
+          "rotation_deg": 90.0,
+          "footprint": "USB-A-SMD_WT_C9900004571",
+          "ref_mm": [
+            24.384,
+            -41.173
+          ],
+          "mid_mm": [
+            24.384,
+            -41.173
+          ],
+          "pad_mm": [
+            20.334,
+            -44.673
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          24.384,
+          -41.17280564
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "USB3.1",
+          "expected_mm": [
+            20.33524,
+            -44.67352
+          ],
+          "recorded_mm": [
+            20.334,
+            -44.673
+          ],
+          "recorded_error_mm": 0.001344619,
+          "recorded_delta_deg": -0.014465261,
+          "expected_direction_deg": -139.152039624,
+          "projected_mm": [
+            20.33524,
+            -44.67371436
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.00019436
+        }
+      },
+      {
+        "ref": "USB4",
+        "side": "T",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 24,
+          "side": "T",
+          "rotation_deg": 90.0,
+          "footprint": "USB-A-SMD_WT_C9900004571",
+          "ref_mm": [
+            24.384,
+            -63.449
+          ],
+          "mid_mm": [
+            24.384,
+            -63.449
+          ],
+          "pad_mm": [
+            20.334,
+            -66.949
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          24.384,
+          -63.44890282
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "USB4.1",
+          "expected_mm": [
+            20.33524,
+            -66.94932
+          ],
+          "recorded_mm": [
+            20.334,
+            -66.949
+          ],
+          "recorded_error_mm": 0.001280625,
+          "recorded_delta_deg": -0.012058717,
+          "expected_direction_deg": -139.154446169,
+          "projected_mm": [
+            20.33524,
+            -66.94941718
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 9.718e-05
+        }
+      },
+      {
+        "ref": "USB5",
+        "side": "T",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 25,
+          "side": "T",
+          "rotation_deg": 90.0,
+          "footprint": "USB-A-SMD_WT_C9900004571",
+          "ref_mm": [
+            24.384,
+            -85.725
+          ],
+          "mid_mm": [
+            24.384,
+            -85.725
+          ],
+          "pad_mm": [
+            20.334,
+            -89.225
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          24.384,
+          -85.725
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "USB5.1",
+          "expected_mm": [
+            20.33524,
+            -89.22512
+          ],
+          "recorded_mm": [
+            20.334,
+            -89.225
+          ],
+          "recorded_error_mm": 0.001245793,
+          "recorded_delta_deg": -0.009651997,
+          "expected_direction_deg": -139.156852888,
+          "projected_mm": [
+            20.33524,
+            -89.22512
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.0
+        }
+      },
+      {
+        "ref": "X1",
+        "side": "T",
+        "expected_deg": 270.0,
+        "cpl": {
+          "line": 26,
+          "side": "T",
+          "rotation_deg": 270.0,
+          "footprint": "CRYSTAL-SMD_L5.0-W3.2",
+          "ref_mm": [
+            3.556,
+            -61.595
+          ],
+          "mid_mm": [
+            3.556,
+            -61.595
+          ],
+          "pad_mm": [
+            3.556,
+            -59.545
+          ]
+        },
+        "rotation_delta_deg": 0.0,
+        "origin_mm": [
+          3.556,
+          -61.595
+        ],
+        "issues": [],
+        "pin1": {
+          "pad": "X1.1",
+          "expected_mm": [
+            3.556,
+            -59.54522
+          ],
+          "recorded_mm": [
+            3.556,
+            -59.545
+          ],
+          "recorded_error_mm": 0.00022,
+          "recorded_delta_deg": 0.0,
+          "expected_direction_deg": 90.0,
+          "projected_mm": [
+            3.556,
+            -59.54522
+          ],
+          "projected_delta_deg": 0.0,
+          "projected_error_mm": 0.0
+        }
+      }
+    ]
+  },
+  "slot": {
+    "verdict": "equivalent",
+    "issues": [],
+    "case": {
+      "schema_version": 1,
+      "unit": "mm",
+      "board_mm": [
+        0,
+        0,
+        20,
+        16
+      ],
+      "electrodes": [
+        {
+          "id": "A",
+          "center": [
+            5,
+            8
+          ],
+          "radius": 1
+        },
+        {
+          "id": "B",
+          "center": [
+            15,
+            8
+          ],
+          "radius": 1
+        }
+      ],
+      "expected_slot": {
+        "id": "S1",
+        "start": [
+          10,
+          4
+        ],
+        "end": [
+          10,
+          12
+        ],
+        "diameter": 2
+      },
+      "minimum_path_mm": 10
+    },
+    "actual_slot": {
+      "diameter": 2.0,
+      "plated": false,
+      "kind": "slot",
+      "start": [
+        10.0,
+        4.0
+      ],
+      "end": [
+        10.0,
+        12.0
+      ]
+    },
+    "slot_tolerance_mm": 0.005,
+    "distance_mm": 12.312223896,
+    "margin_mm": 2.312223896,
+    "boundary_length_mm": 1.663113255,
+    "path_preview_mm": [
+      [
+        5.67372626,
+        7.26101899
+      ],
+      [
+        9.26101899,
+        3.32627374
+      ],
+      [
+        9.3460735,
+        3.24344192
+      ],
+      [
+        9.44034535,
+        3.17127407
+      ],
+      [
+        9.54250574,
+        3.11078742
+      ],
+      [
+        9.65111469,
+        3.06283457
+      ],
+      [
+        9.76464131,
+        3.02809142
+      ],
+      [
+        9.8814854,
+        3.00704769
+      ],
+      [
+        10.0,
+        3.0
+      ],
+      [
+        10.1185146,
+        3.00704769
+      ],
+      [
+        10.23535869,
+        3.02809142
+      ],
+      [
+        10.34888531,
+        3.06283457
+      ],
+      [
+        10.45749426,
+        3.11078742
+      ],
+      [
+        10.55965465,
+        3.17127407
+      ],
+      [
+        10.6539265,
+        3.24344192
+      ],
+      [
+        10.73898101,
+        3.32627374
+      ],
+      [
+        14.32627374,
+        7.26101899
+      ]
+    ]
+  },
+  "controls": {
+    "rotation": {
+      "verified": true,
+      "changed_column": "Rotation",
+      "injected_deg": 90,
+      "sha256": "aa2edcd8a53e2c31f049013dc8a83e88ac473058f2991784061e5482ab97f576",
+      "detected_refs": [
+        "U1"
+      ],
+      "target": {
+        "ref": "U1",
+        "side": "T",
+        "expected_deg": 90.0,
+        "cpl": {
+          "line": 19,
+          "side": "T",
+          "rotation_deg": 180.0,
+          "footprint": "SOP-16_L10.0-W3.9-P1.27-LS6.0-BL",
+          "ref_mm": [
+            10.668,
+            -52.705
+          ],
+          "mid_mm": [
+            10.668,
+            -52.705
+          ],
+          "pad_mm": [
+            13.54,
+            -57.15
+          ]
+        },
+        "rotation_delta_deg": 90.0,
+        "origin_mm": [
+          10.668,
+          -52.705
+        ],
+        "issues": [
+          "rotation"
+        ],
+        "pin1": {
+          "pad": "U1.1",
+          "expected_mm": [
+            13.54074,
+            -57.15
+          ],
+          "recorded_mm": [
+            13.54,
+            -57.15
+          ],
+          "recorded_error_mm": 0.00074,
+          "recorded_delta_deg": -0.006728771,
+          "expected_direction_deg": -57.125991293,
+          "projected_mm": [
+            15.113,
+            -49.83226
+          ],
+          "projected_delta_deg": 90.0,
+          "projected_error_mm": 7.484739155
+        }
+      }
+    },
+    "missing": {
+      "verified": true,
+      "reduction_mm": 4.312223896,
+      "result": {
+        "verdict": "different",
+        "issues": [
+          "missing_slot",
+          "below_minimum"
+        ],
+        "case": {
+          "schema_version": 1,
+          "unit": "mm",
+          "board_mm": [
+            0,
+            0,
+            20,
+            16
+          ],
+          "electrodes": [
+            {
+              "id": "A",
+              "center": [
+                5,
+                8
+              ],
+              "radius": 1
+            },
+            {
+              "id": "B",
+              "center": [
+                15,
+                8
+              ],
+              "radius": 1
+            }
+          ],
+          "expected_slot": {
+            "id": "S1",
+            "start": [
+              10,
+              4
+            ],
+            "end": [
+              10,
+              12
+            ],
+            "diameter": 2
+          },
+          "minimum_path_mm": 10
+        },
+        "actual_slot": null,
+        "slot_tolerance_mm": 0.005,
+        "distance_mm": 8.0,
+        "margin_mm": -2.0,
+        "boundary_length_mm": 0,
+        "path_preview_mm": [
+          [
+            6.0,
+            8.0
+          ],
+          [
+            14.0,
+            8.0
+          ]
+        ]
+      }
+    }
+  },
+  "inputs_sha256": {
+    "pcb_reference": "08263d7c1fc9d2abc6d94cd798fdabb3f8b5538fc6e672610a442c668df179b2",
+    "components": "1c7eb810b71765bdb267a525ef7542f6c74edd6401877b7c4f1d98f448bf4a79",
+    "cpl": "2e2e1bdf2eeeeecddf96870d4444bd37a3d9960d25e9568b2bd1f712fa95cdd5",
+    "slot_case": "e476c1f02573173cfd0c0b99f386ffb44cfc1dacbe27a4e297e4b3fb453127ea",
+    "drill": "466a29420ffa8b3f346a06453428812a20893a197fcc1927b0dedf6226949159",
+    "missing_test": "a427d3fb99c8792ae6460d7461cefe1c934a140eb0ca2531f575cc6131b95dd5"
+  },
+  "geometry_sha256": "47e469eaf8e6113877752a2f6e69a6ce03e859fe12783c9ad92bdfa31cbe63da"
+}

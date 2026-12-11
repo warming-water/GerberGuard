@@ -1,14 +1,19 @@
 """Command-line entry point."""
 
 import argparse
+import csv
 from hashlib import sha256
 from importlib.metadata import version
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import perf_counter
 
 from shapely.errors import ShapelyError
 
+from gerberguard.audit import audit
+from gerberguard.audit_report import render_audit, show_diagram
+from gerberguard.audit_svg import evidence_svg
 from gerberguard.component_preview import render_components
 from gerberguard.comparison import compare
 from gerberguard.connectivity import reconstruct
@@ -19,7 +24,7 @@ from gerberguard.report import render_report
 
 
 def write_outputs(output_dir: Path, filename: str, data: dict, preview: str, *,
-                  view_name: str = "preview.svg", pretty: bool = False) -> None:
+                  view_name: str = "preview.svg", pretty: bool = False, diagram: str | None = None) -> None:
     options = {"indent": 2, "ensure_ascii": False} if pretty else {"separators": (",", ":")}
     output_dir.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".gerberguard-", dir=output_dir) as scratch:
@@ -30,7 +35,11 @@ def write_outputs(output_dir: Path, filename: str, data: dict, preview: str, *,
             newline="\n",
         )
         (staging / view_name).write_text(preview, encoding="utf-8", newline="\n")
-        for name in (filename, view_name):
+        files = [filename, view_name]
+        if diagram is not None:
+            (staging / "evidence.svg").write_text(diagram, encoding="utf-8", newline="\n")
+            files.append("evidence.svg")
+        for name in files:
             (staging / name).replace(output_dir / name)
 
 
@@ -65,6 +74,18 @@ def write_report(reference: Path, components: Path, output_dir: Path) -> dict:
     return report
 
 
+def write_audit(args):
+    files = {key: getattr(args, key) for key in
+             ("reference", "components", "cpl", "slot_case", "drill", "missing_test") if getattr(args, key)}
+    inputs = {path.resolve() for path in files.values()}
+    if any((args.output / name).resolve() in inputs for name in ("report.md", "report.json", "evidence.svg")):
+        raise ValueError("audit would overwrite an input file")
+    result = audit(**{key: path.read_bytes() for key, path in files.items()}, rotate_test=args.rotate_test)
+    write_outputs(args.output, "report.json", result, render_audit(result), view_name="report.md",
+                  pretty=True, diagram=evidence_svg(result) if show_diagram(result) else None)
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="gerberguard", description="Inspect PCB manufacturing packages and GerberGuard fixtures."
@@ -83,7 +104,29 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--reference", required=True, type=Path, help="Original PCB reference JSON.")
     check.add_argument("--components", required=True, type=Path, help="Output JSON from reconstruct.")
     check.add_argument("--output", required=True, type=Path, help="Directory for report.json and report.md.")
+    full = commands.add_parser("audit", help="Check networks, CPL and optional independent slot geometry.")
+    full.add_argument("--reference", required=True, type=Path, help="PCB reference JSON.")
+    full.add_argument("--components", required=True, type=Path, help="Reconstructed components JSON.")
+    full.add_argument("--cpl", required=True, type=Path, help="JLCEDA Pro UTF-16 placement TSV.")
+    full.add_argument("--slot-case", type=Path, help="Independent electrode and expected slot JSON.")
+    full.add_argument("--drill", type=Path, help="Independent sample NPTH Excellon file.")
+    full.add_argument("--rotate-test", metavar="REF", help="Also verify a +90 degree in-memory CPL copy.")
+    full.add_argument("--missing-test", type=Path, help="Also verify a control Excellon file missing the slot.")
+    full.add_argument("--output", required=True, type=Path, help="Directory for the complete audit.")
     args = parser.parse_args(argv)
+
+    if args.command == "audit":
+        start = perf_counter()
+        try:
+            result = write_audit(args)
+        except (OSError, ValueError, KeyError, IndexError, TypeError, ArithmeticError, ShapelyError, csv.Error) as error:
+            parser.exit(1, f"Audit failed: {error}\n")
+        assembly = result["assembly"]
+        print(f"{result['verdict']}: {assembly['matched']}/{assembly['parts']} CPL rows matched, "
+              f"{assembly['pin1_checked']} pin-1 checks, {len(assembly['different'])} affected parts, "
+              f"{perf_counter()-start:.3f} s.")
+        print(f"{args.output / 'report.md'}\n{args.output / 'report.json'}")
+        return {"equivalent": 0, "different": 2, "incomplete": 3}[result["verdict"]]
 
     if args.command == "compare":
         try:

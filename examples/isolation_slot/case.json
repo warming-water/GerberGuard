@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "unit": "mm",
+  "board_mm": [0, 0, 20, 16],
+  "electrodes": [
+    {"id": "A", "center": [5, 8], "radius": 1},
+    {"id": "B", "center": [15, 8], "radius": 1}
+  ],
+  "expected_slot": {"id": "S1", "start": [10, 4], "end": [10, 12], "diameter": 2},
+  "minimum_path_mm": 10
+}
