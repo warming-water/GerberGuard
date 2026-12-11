@@ -10,23 +10,27 @@ from tempfile import TemporaryDirectory
 from shapely.errors import ShapelyError
 
 from gerberguard.component_preview import render_components
+from gerberguard.comparison import compare
 from gerberguard.connectivity import reconstruct
 from gerberguard.fixture import FixtureError, verify_fixture
 from gerberguard.manufacturing import ManufacturingError, parse_manufacturing
 from gerberguard.preview import render_preview
+from gerberguard.report import render_report
 
 
-def write_outputs(output_dir: Path, filename: str, data: dict, svg: str) -> None:
+def write_outputs(output_dir: Path, filename: str, data: dict, preview: str, *,
+                  view_name: str = "preview.svg", pretty: bool = False) -> None:
+    options = {"indent": 2, "ensure_ascii": False} if pretty else {"separators": (",", ":")}
     output_dir.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".gerberguard-", dir=output_dir) as scratch:
         staging = Path(scratch)
         (staging / filename).write_text(
-            json.dumps(data, separators=(",", ":"), allow_nan=False) + "\n",
+            json.dumps(data, allow_nan=False, **options) + "\n",
             encoding="utf-8",
             newline="\n",
         )
-        (staging / "preview.svg").write_text(svg, encoding="utf-8", newline="\n")
-        for name in (filename, "preview.svg"):
+        (staging / view_name).write_text(preview, encoding="utf-8", newline="\n")
+        for name in (filename, view_name):
             (staging / name).replace(output_dir / name)
 
 
@@ -46,6 +50,21 @@ def write_components(input_path: Path, output_dir: Path) -> dict:
     return report["summary"]
 
 
+def write_report(reference: Path, components: Path, output_dir: Path) -> dict:
+    sources = {reference.resolve(), components.resolve()}
+    if any((output_dir / name).resolve() in sources for name in ("report.json", "report.md")):
+        raise ValueError("report would overwrite an input file")
+    cad, copper = reference.read_bytes(), components.read_bytes()
+    physical = json.loads(copper)
+    report = compare(json.loads(cad), physical)
+    report["inputs_sha256"] = {
+        "pcb_reference": sha256(cad).hexdigest(), "components": sha256(copper).hexdigest(),
+        "geometry_from_components": physical.get("geometry_sha256"),
+    }
+    write_outputs(output_dir, "report.json", report, render_report(report), view_name="report.md", pretty=True)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="gerberguard", description="Inspect PCB manufacturing packages and GerberGuard fixtures."
@@ -60,7 +79,25 @@ def main(argv: list[str] | None = None) -> int:
     rebuild = commands.add_parser("reconstruct", help="Rebuild physical copper connectivity from geometry.json.")
     rebuild.add_argument("--input", required=True, type=Path, help="Geometry JSON produced by parse.")
     rebuild.add_argument("--output", required=True, type=Path, help="Separate directory for components.json and preview.svg.")
+    check = commands.add_parser("compare", help="Compare PCB pad nets with physical copper components.")
+    check.add_argument("--reference", required=True, type=Path, help="Original PCB reference JSON.")
+    check.add_argument("--components", required=True, type=Path, help="Output JSON from reconstruct.")
+    check.add_argument("--output", required=True, type=Path, help="Directory for report.json and report.md.")
     args = parser.parse_args(argv)
+
+    if args.command == "compare":
+        try:
+            report = write_report(args.reference, args.components, args.output)
+        except (OSError, ValueError, KeyError, IndexError, TypeError, ArithmeticError, ShapelyError) as error:
+            parser.exit(1, f"Network comparison failed: {error}\n")
+        s = report["summary"]
+        print(
+            f"{report['verdict']}: {s['mapped']}/{s['pads']} pads mapped, "
+            f"{s['shorts']} shorts, {s['opens']} opens, "
+            f"{s['unmatched']} unmatched, {s['ambiguous']} ambiguous."
+        )
+        print(f"{args.output / 'report.json'}\n{args.output / 'report.md'}")
+        return {"equivalent": 0, "different": 2, "incomplete": 3}[report["verdict"]]
 
     if args.command == "reconstruct":
         try:

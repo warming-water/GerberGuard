@@ -12,7 +12,7 @@
 | `manufacturing/cpl.tsv` | 贴片坐标，原始 UTF-16 制表符文件，坐标单位为 mm |
 | `manifest.json` | 来源、版本、工程规模和六个文件的 SHA-256 |
 
-PCB 基准采用 EDA 数据原点，坐标单位为 mil。器件角度保留 EDA API 返回值。后续比对需要验证坐标转换及顶底面角度约定。Gerber 记录为绝对坐标、毫米、4 位整数与 5 位小数。钻孔包含金属化孔、非金属化孔和单列的金属化过孔文件。同一过孔会出现在两个金属化钻孔文件中。
+PCB 基准采用 EDA 数据原点，坐标单位为 mil。器件角度保留 EDA API 返回值。装配核验阶段还需确认贴片坐标表的顶底面角度约定。Gerber 记录为绝对坐标、毫米、4 位整数与 5 位小数。钻孔包含金属化孔、非金属化孔和单列的金属化过孔文件。同一过孔会出现在两个金属化钻孔文件中。
 
 ## 验证冻结样例
 
@@ -20,7 +20,7 @@ PCB 基准采用 EDA 数据原点，坐标单位为 mil。器件角度保留 EDA
 gerberguard verify-fixture examples/E0_usb_hub
 ```
 
-预期验证 6 个文件。E0 端到端连通性结果将在等价性比对阶段生成。
+预期验证 6 个文件。几何、连通分量和核验报告为派生结果，复跑方法见下文。
 
 ## 重跑制造几何解析
 
@@ -55,7 +55,19 @@ gerberguard reconstruct --input examples/E0_usb_hub/parsed/geometry.json --outpu
 | C002 | T003、T021、T022、T023、T024 | B002 | 5 |
 | C016 | T025、T026 | B003 | 2 |
 
-同一对铜区可以通过多个孔连接。分量计数包含所有剩余铜区，尚未建立焊盘与网络的对应关系，不能据此判定开路或短路。
+同一对铜区可以通过多个孔连接。分量计数包含所有剩余铜区，需在下一步引入焊盘网络判断开路或短路。
+
+## 重跑网络等价性核验
+
+```powershell
+gerberguard compare --reference examples/E0_usb_hub/design/pcb-reference.json --components examples/E0_usb_hub/connectivity/components.json --output output/E0_verification
+```
+
+[核验报告](verification/report.md) · [机器可读结果](verification/report.json)
+
+106 个焊盘全部唯一匹配。104 个有名焊盘分属 20 个网络，各网络与物理分量一一对应。USB1.A8 和 USB1.B8 未分配网络名，分别独占 C022 和 C021。四个多层焊盘 USB1.1 至 USB1.4 分别通过 80、79、77、78 号金属化槽接入 C001。未发现短路、开路、未匹配或歧义焊盘。
+
+回归测试直接枚举原 PCB 中 104 个有名焊盘的全部 5,356 对组合。1,152 对同网焊盘在制造几何中连通，4,204 对异网焊盘位于不同分量。测试还在独立的内存副本中连接 U1.1 与 U1.2、切断 C1.1 与 U1.14 的走线、擦除 USB1.A8，分别检出 DM4 与 DP4 短路、`$1N825` 开路和 USB1.A8 未匹配。上述故障只用于测试，公开报告基于原始 E0。
 
 ## 重采集
 

@@ -2,3 +2,4 @@ examples/*/design/** -text
 examples/*/manufacturing/** -text
 examples/*/parsed/** text eol=lf
 examples/*/connectivity/** text eol=lf
+examples/*/verification/** text eol=lf
