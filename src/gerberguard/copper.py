@@ -4,7 +4,7 @@ from itertools import groupby
 from math import acos, atan2, ceil, cos, dist, isfinite, pi, sin, tau
 
 from shapely import (
-    LineString, MultiLineString, Point, Polygon, box, build_area, make_valid,
+    LineString, MultiLineString, Point, Polygon, STRtree, box, build_area, make_valid,
     polygonize_full, set_precision, union_all,
 )
 
@@ -41,13 +41,26 @@ def segment_points(segment):
     return [*points, b]
 
 
-def board_area(objects):
+def board_area(objects, *, edge_slots=None):
     if not objects or any(obj["polarity"] != "dark" for obj in objects):
         raise ValueError("expected dark outline segments")
     lines = [set_precision(LineString(segment_points(obj)), GRID) for obj in objects]
     faces, cuts, dangles, invalid = polygonize_full(lines)
     if faces.is_empty or any(not part.is_empty for part in (cuts, dangles, invalid)):
         raise ValueError("board outline must form closed contours")
+    # A milling rectangle may straddle an edge. Union would add its off-board
+    # portion. Interpret only a single unambiguous crossing in benchmark mode.
+    if len(faces.geoms) > 1 and STRtree(faces.geoms).query(list(faces.geoms), predicate="overlaps").size:
+        outer, *others = sorted(faces.geoms, key=lambda p: p.area, reverse=True)
+        if edge_slots is None or len(others) != 1 or outer.area == others[0].area:
+            raise ValueError("ambiguous overlapping outline contours")
+        slot = others[0]
+        crossings = outer.boundary.intersection(slot.boundary)
+        if (not slot.equals(slot.envelope) or not outer.overlaps(slot)
+                or crossings.geom_type != "MultiPoint" or len(crossings.geoms) != 2):
+            raise ValueError("unsupported crossing outline contours")
+        edge_slots.append(list(slot.bounds))
+        return outer.difference(slot)
     return set_precision(build_area(MultiLineString(lines)), GRID)
 
 

@@ -84,7 +84,9 @@ def reconstruct(geometry: dict, *, through_stack=False) -> dict:
     layers = geometry["layers"]
     if len(layers) > 3 and not through_stack:
         raise ValueError("inner copper requires the benchmark command")
-    board = copper.board_area(layers["board_outline"]["objects"])
+    edge_slots = []
+    board = copper.board_area(layers["board_outline"]["objects"],
+                              edge_slots=edge_slots if through_stack else None)
     drills = geometry["drill"]["objects"]
     holes = [copper.drill_area(obj) for obj in drills]
     removed = union_all(holes)
@@ -107,6 +109,7 @@ def reconstruct(geometry: dict, *, through_stack=False) -> dict:
         contacts.append({
             "drill_index": i, "kind": obj["kind"], "plated": obj["plated"],
             "diameter": obj["diameter"], **location,
+            **({"via": True} if through_stack and obj.get("via") is True else {}),
             "touching_islands": hits,
             "bridges_layers": obj["plated"] and len({roles[key] for key in hits}) >= 2,
         })
@@ -135,6 +138,7 @@ def reconstruct(geometry: dict, *, through_stack=False) -> dict:
         "axes": geometry.get("axes", "X right, Y up"),
         "grid_mm": copper.GRID, "chord_target_mm": copper.SAGITTA,
         "board_polygons_mm": coordinates(board),
+        **({"edge_slots_mm": edge_slots} if edge_slots else {}),
         "summary": {
             "islands": {role: counts[role] for role in stack},
             "components": len(groups),

@@ -116,6 +116,14 @@ def render_audit(report):
         lines.append(f'| {code(p["ref"])} | {p["cpl"]["side"]} | {p["expected_deg"]:g}° | '
                      f'{p["cpl"]["rotation_deg"]:g}° | {p["rotation_delta_deg"]:+g}° | {evidence} | {findings(p["issues"])} |')
     lines.append("")
+    adjusted = [p for p in assembly["checks"] if (p["pin1"] or {}).get("within_resolution")]
+    if adjusted:
+        lines.append("短于 1 mm 的一脚向量在其他字段均通过时，允许最大 0.5° 的方向差，"
+                     "同时要求向量残差不超过 0.0025 mm。旋转角仍独立核验。")
+        for p in adjusted:
+            error = p["pin1"]["within_resolution"]["vector_error_mm"]
+            lines.append(f'- {code(p["ref"])} 一脚方向在精度容差内，向量残差 {error:.6f} mm。')
+        lines.append("")
     for key, title in [("missing", "缺失位号"), ("extra", "多余位号"), ("unresolved", "一脚无法核验")]:
         if assembly[key]:
             lines.append(f'- {title}为 {identifiers(assembly[key])}。')

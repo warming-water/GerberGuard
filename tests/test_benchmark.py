@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from math import sqrt
 from pathlib import Path
 from shutil import copyfile
@@ -12,7 +14,9 @@ from gerberguard.cli import main
 from gerberguard.connectivity import reconstruct
 from gerberguard.copper import draw
 from gerberguard.manufacturing import ManufacturingError, parse_manufacturing
+from gerberguard.mapping import MIL_MM, alignment, area
 from gerberguard.outline import close_gaps, reference_bounds
+from gerberguard.placement import check_part
 
 E0 = Path(__file__).resolve().parents[1] / "examples" / "E0_usb_hub"
 
@@ -49,13 +53,81 @@ def test_multilayer_placement_still_runs_when_copper_is_missing(tmp_path):
     assert result["placement"]["verdict"] == "equivalent"
 
 
-def test_sub_tolerance_vector_errors_are_annotated_without_hiding_differences():
-    row = {"issues": ["pin1_direction"], "origin_mm": [0, 0], "ref": "C1",
-           "pin1": {"expected_mm": [0.25, 0]}, "cpl": {"ref_mm": [0, 0], "pad_mm": [0.25, 0.001]}}
-    assert small_direction_offsets({"checks": [row]}) == ["C1"]
-    assert row["issues"] == ["pin1_direction"]
-    row["cpl"]["pad_mm"] = [0, 0.25]
-    assert small_direction_offsets({"checks": [row]}) == []
+def test_performance_table_checks_consistency_and_excludes_identifiers(tmp_path):
+    board = tmp_path / "local-design"
+    copy_baseline(board)
+    row = measure(board)
+    row["file"] = "board-01.json"
+    output = tmp_path / "performance.md"
+    command = [sys.executable, str(E0.parents[1] / "scripts/benchmark_table.py")]
+    for i in range(2):
+        run = tmp_path / str(i)
+        run.mkdir()
+        (run / "summary.md").write_text("done")
+        row["ms"]["total"] = (1 + 2*i) * 1000
+        (run / row["file"]).write_text(json.dumps(row))
+        command.append(str(run))
+    command.extend(["--output", str(output)])
+    subprocess.run(command, check=True)
+    result = output.read_text(encoding="utf8")
+    assert "1.0000 | 2.0000 | 3.0000" in result
+    assert row["pcb"] not in result and row["id"] not in result
+    row["sha256"]["gerber.zip"] = "changed"
+    (run / row["file"]).write_text(json.dumps(row))
+    assert subprocess.run(command, capture_output=True).returncode != 0
+    assert output.read_text(encoding="utf8") == result
+
+
+@pytest.mark.parametrize("length,offset,rotation,issues", [
+    (0.25, 0.001, 0, []),
+    (0.25, 0.001, 90, ["rotation", "pin1_direction"]),
+    (0.05, 0.001, 0, ["pin1_direction"]),  # absolute angle cap
+    (0.60, 0.003, 0, ["pin1_direction"]),  # vector residual cap
+    (1.20, 0.0024, 0, ["pin1_direction"]),  # full-length vector
+    (0.25, 0.01, 0, ["pin1_position", "pin1_direction"]),
+])
+def test_short_pin_vectors_have_bounded_tolerance(length, offset, rotation, issues):
+    part = {"ref": "C1", "footprint": "test", "x": 0, "y": 0, "rotation_deg": 0,
+            "pads": [{"number": "1", "x": length/MIL_MM, "y": 0}]}
+    row = {"ref_mm": [0, 0], "pad_mm": [length, offset], "side": "T",
+           "rotation_deg": rotation, "footprint": "test"}
+    check = check_part(part, row, "T")
+    assert check["issues"] == issues
+    assert check["pin1"]["recorded_delta_deg"] > 0.1
+    assert small_direction_offsets({"checks": [check]}) == ([] if issues else ["C1"])
+
+
+def test_crossing_milling_rectangle_requires_independent_design_match():
+    def rectangle(x, y, w, h):
+        path = [(x,y), (x+w,y), (x+w,y+h), (x,y+h), (x,y)]
+        return [dict(kind="line", start=a, end=b, polarity="dark") for a,b in zip(path, path[1:])]
+
+    outline = rectangle(0, 0, 10, 8) + rectangle(-1, 2, 1.5, 4)
+    layers = {"board_outline": dict(objects=outline), "top_copper": dict(objects=[]),
+              "bottom_copper": dict(objects=[])}
+    geometry = dict(schema_version=1, unit="mm", layers=layers, drill=dict(objects=[]),
+                    axes="manufacturing X right, Y up; original origin retained")
+    with pytest.raises(ValueError, match="overlapping"):
+        reconstruct(geometry)
+    board = reconstruct(geometry, through_stack=True)
+    assert board["edge_slots_mm"] == [[-1, 2, 0.5, 6]]
+    assert area(board["board_polygons_mm"]).area == 78
+    ref = {"schema_version": 1, "coordinate_system": {"unit": "mil", "origin": "pcb_data_origin",
+           "canvas_origin_offset": {"offsetX": 0, "offsetY": 0}},
+           "outline": {"polylines": [["R", 0, 8/MIL_MM, 10/MIL_MM, 8/MIL_MM, 0, 0]],
+                       "arcs": [], "lines": []}}
+    with pytest.raises(ValueError, match="edge slot"):
+        alignment(ref, board)
+    cut = ["R", -1/MIL_MM, 6/MIL_MM, 1.5/MIL_MM, 4/MIL_MM, 0, 0]
+    ref["outline"]["cutouts"] = [cut]
+    assert alignment(ref, board)["profile_error_mm"] == 0
+    cut[2] += 1
+    with pytest.raises(ValueError, match="slot mismatch"):
+        alignment(ref, board)
+    cut[2] -= 1
+    ref["outline"]["polylines"][0][-1] = 1/MIL_MM
+    with pytest.raises(ValueError, match="profile mismatch"):
+        alignment(ref, board)
 
 
 def test_arc_outline_and_unique_gap_pairing():

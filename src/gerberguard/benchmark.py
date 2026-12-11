@@ -4,7 +4,6 @@ from collections import Counter
 import csv
 from hashlib import sha256
 import json
-from math import dist
 from pathlib import Path
 from time import perf_counter
 
@@ -14,24 +13,15 @@ from gerberguard.comparison import compare
 from gerberguard.connectivity import reconstruct
 from gerberguard.manufacturing import parse_manufacturing
 from gerberguard.outline import close_gaps
-from gerberguard.placement import check_placement, parse_cpl, XY_TOL
+from gerberguard.placement import check_placement, parse_cpl
 from gerberguard.report import code
 
 INPUT_ERRORS = (OSError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, csv.Error, ShapelyError)
 
 
 def small_direction_offsets(report):
-    """Keep the strict verdict, but identify residuals within the positional tolerance."""
-    refs = []
-    for check in report["checks"]:
-        if check["issues"] != ["pin1_direction"]:
-            continue
-        pin, row = check["pin1"], check["cpl"]
-        expected = [pin["expected_mm"][i] - check["origin_mm"][i] for i in (0, 1)]
-        observed = [row["pad_mm"][i] - row["ref_mm"][i] for i in (0, 1)]
-        if dist(expected, observed) <= XY_TOL:
-            refs.append(check["ref"])
-    return refs
+    """List the measured offsets accepted by the short-vector rule."""
+    return [p["ref"] for p in report["checks"] if (p["pin1"] or {}).get("within_resolution")]
 
 
 def measure(directory: Path):
@@ -123,8 +113,8 @@ def markdown(rows):
         if row.get("outline_pairs"):
             notes.append(f"- {label} 板框配对 {len(row['outline_pairs'])} 处，详见记录中的 outline_pairs。")
         if cp.get("small_direction_offsets"):
-            notes.append(f"- {label} 有 {len(cp['small_direction_offsets'])} 处一脚角差超限，"
-                         "但相对位置向量偏差在 0.005 mm 内，保留差异供复核。")
+            notes.append(f"- {label} 有 {len(cp['small_direction_offsets'])} 处短向量角差在精度容差内，"
+                         "原始角差和位置残差保留在 JSON 中。")
         if row.get("no_pads"):
             notes.append(f"- {label} 未读到焊盘的器件为 {code(', '.join(row['no_pads']))}。")
     return "\n".join([*lines, "", *notes, ""])

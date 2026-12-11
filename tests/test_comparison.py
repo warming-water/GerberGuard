@@ -125,3 +125,32 @@ def test_no_named_nets_cannot_prove_equivalence():
     result = compare(*sample([pad(1, 2, None), pad(2, 6, None)], [block(2), block(6)]))
     assert result["verdict"] == "incomplete" and not result["opens"]
     assert result["summary"]["mapped"] == 2 and result["summary"]["named_nets"] == 0
+
+
+@pytest.mark.parametrize("via,plated,top_x,bottom,ok", [
+    (True, True, 4, True, True),
+    (False, True, 4, True, False),
+    (True, False, 4, True, False),
+    (True, True, 4, False, False),
+    (True, True, 4.45, True, False),  # partial rim
+    (True, True, 6, True, False),     # no copper on requested side
+])
+def test_surface_anchor_inside_drilling_needs_a_full_via_rim(via, plated, top_x, bottom, ok):
+    hole = dict(kind="hole", at=[4, 4], diameter=0.4, plated=plated)
+    ref, physical = sample([pad(1, 4.08)], [block(top_x)], [block(4)] if bottom else [], [hole])
+    physical["drill_contacts"][0]["via"] = via
+    match = compare(ref, physical)["pad_mappings"][0]
+    assert (match["status"] == "matched") == ok
+    if ok:
+        assert match["method"] == "via_rim" and match["drill_indices"] == [1]
+        assert match["islands"] == ["T001"]
+    else:
+        assert match["component"] is None
+
+
+def test_duplicate_holes_do_not_resolve_via_in_pad():
+    hole = dict(kind="hole", at=[4, 4], diameter=0.4, plated=True)
+    ref, physical = sample([pad(1, 4)], [block(4)], [block(4)], [hole, hole])
+    for drill in physical["drill_contacts"]:
+        drill["via"] = True
+    assert compare(ref, physical)["summary"]["mapped"] == 0

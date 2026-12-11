@@ -3,8 +3,9 @@
 from collections import Counter
 from math import dist, isfinite
 
-from shapely import MultiPolygon, Point, STRtree
+from shapely import MultiPolygon, Point, STRtree, box
 
+from gerberguard.copper import drill_area
 from gerberguard.outline import reference_bounds
 
 MIL_MM = 0.0254
@@ -31,13 +32,40 @@ def alignment(reference, physical):
             or physical["axes"] != "manufacturing X right, Y up; original origin retained"):
         raise ValueError("unsupported units, axes or origin offset")
     expected = reference_bounds(reference["outline"], MIL_MM)
-    actual = area(physical["board_polygons_mm"]).bounds
+    profile = area(physical["board_polygons_mm"])
+    actual = profile.bounds
     if not all(map(isfinite, expected)):
         raise ValueError("nonfinite PCB outline")
     error = max(abs(a - b) for a, b in zip(expected, actual))
     if error > OUTLINE_TOL_MM:
         raise ValueError(f"board extent mismatch ({error:.6f} mm)")
+    details = {}
+    slots = physical.get("edge_slots_mm", [])
+    cutouts = reference["outline"].get("cutouts", [])
+    if slots or cutouts:
+        paths = reference["outline"]["polylines"]
+        if (len(slots) != 1 or len(cutouts) != 1 or len(paths) != 1 or paths[0][0] != "R"
+                or len(cutouts[0]) != 7 or cutouts[0][0] != "R" or cutouts[0][5:] != [0, 0]):
+            raise ValueError("expected matching rectangular edge slot and board")
+        slot = reference_bounds({"lines": [], "arcs": [], "polylines": cutouts}, MIL_MM)
+        diff = max(abs(a-b) for a, b in zip(slot, slots[0], strict=True))
+        if not all(map(isfinite, slot)) or diff > OUTLINE_TOL_MM:
+            raise ValueError("edge slot mismatch")
+        radius = paths[0][6] * MIL_MM
+        left, bottom, right, top = expected
+        if not 0 <= 2 * radius < min(right-left, top-bottom):
+            raise ValueError("invalid board corner radius")
+        spec = box(left+radius, bottom+radius, right-radius, top-radius)
+        if radius:
+            spec = spec.buffer(radius, quad_segs=128)
+        spec = spec.difference(box(*slot))
+        deviation = spec.boundary.hausdorff_distance(profile.boundary)
+        if not isfinite(deviation) or deviation > OUTLINE_TOL_MM:
+            raise ValueError("edge slot profile mismatch")
+        details = {"edge_slot_mm": slots[0], "slot_error_mm": round(diff, 9),
+                   "profile_error_mm": round(deviation, 9)}
     return {
+        **details,
         "mm_per_mil": MIL_MM, "translation_mm": [0, 0], "mirror_y": False,
         "reference_bounds_mm": [round(x, 9) for x in expected],
         "physical_bounds_mm": list(actual), "max_bounds_error_mm": round(error, 9),
@@ -71,6 +99,28 @@ class CopperIndex:
             if type(drill["plated"]) is not bool or type(drill["bridges_layers"]) is not bool:
                 raise ValueError("missing drill plating or contact data")
         self.centers = STRtree([Point(drill_center(d)) for d in self.drills])
+        self.holes = None
+        self.positions = {island["id"]: i for i, island in enumerate(self.islands)}
+
+    def via_at_anchor(self, point, layer):
+        """Only a unique plated via with a full rim on the requested side qualifies."""
+        if self.holes is None:
+            self.holes = STRtree([drill_area(d) for d in self.drills])
+        indices = self.holes.query(point, predicate="within")
+        if len(indices) != 1:
+            return None
+        i = indices[0]
+        drill = self.drills[i]
+        if not (drill["kind"] == "hole" and drill.get("via") is True and drill["plated"]
+                and drill["bridges_layers"]):
+            return None
+        hits = [key for key in drill["touching_islands"] if self.layers[key] == layer]
+        if len(hits) != 1:
+            return None
+        island = self.tree.geometries[self.positions[hits[0]]]
+        if not island.covers(self.holes.geometries[i].boundary):
+            return None
+        return drill, hits
 
     def match(self, point, layer):
         drills, hits = [], []
@@ -93,7 +143,12 @@ class CopperIndex:
             hits = sorted(self.islands[j]["id"] for j in self.tree.query(point, predicate="intersects")
                           if self.islands[j]["layer"] == layer)
             if not hits:
-                reason = "no_copper_at_center"
+                via = self.via_at_anchor(point, layer)
+                if via is None:
+                    reason = "no_copper_at_center"
+                else:
+                    drill, hits = via
+                    drills = [drill]
         else:
             reason = "unsupported_layer"
         candidates = sorted({self.owners[key] for key in hits})
@@ -103,6 +158,7 @@ class CopperIndex:
                   "ambiguous" if reason in ("multiple_drills", "multiple_components") else "unmatched")
         return {
             "status": status, "reason": reason,
+            **({"method": "via_rim"} if layer != "multilayer" and drills else {}),
             "component": candidates[0] if status == "matched" else None,
             "candidate_components": candidates, "islands": hits,
             "drill_indices": [d["drill_index"] for d in drills],

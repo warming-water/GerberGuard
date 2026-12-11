@@ -8,6 +8,10 @@ from gerberguard.mapping import MIL_MM
 
 XY_TOL = 0.005  # mm, CAD and TSV quantization
 ANGLE_TOL = 0.1  # degrees
+# Bounded allowance for short Ref-to-Pad vectors in rounded JLCEDA exports.
+SHORT_VECTOR_MM = 1.0
+VECTOR_TOL_MM = 0.0025
+DIRECTION_CAP_DEG = 0.5
 REQUIRED = {"Designator", "Rotation", "Layer", "Footprint", "Ref X", "Ref Y", "Pad X", "Pad Y", "Mid X", "Mid Y"}
 
 
@@ -91,9 +95,14 @@ def check_part(part, row, side):
         issues.append("pin1_unresolved")
         return result
     recorded_delta = delta(bearing(row["ref_mm"], recorded) - bearing(origin, pin))
-    if abs(recorded_delta) > ANGLE_TOL:
-        issues.append("pin1_direction")
     dx, dy = (pin[i] - origin[i] for i in (0, 1))
+    observed = [recorded[i] - row["ref_mm"][i] for i in (0, 1)]
+    residual = dist((dx, dy), observed)
+    within_resolution = (not issues and dist(origin, pin) < SHORT_VECTOR_MM
+                         and residual <= VECTOR_TOL_MM
+                         and ANGLE_TOL < abs(recorded_delta) <= DIRECTION_CAP_DEG)
+    if abs(recorded_delta) > ANGLE_TOL and not within_resolution:
+        issues.append("pin1_direction")
     a = radians(offset)
     projected = [round(row["ref_mm"][0] + dx * cos(a) - dy * sin(a), 9),
                  round(row["ref_mm"][1] + dx * sin(a) + dy * cos(a), 9)]
@@ -104,6 +113,11 @@ def check_part(part, row, side):
         "projected_mm": projected, "projected_delta_deg": offset,
         "projected_error_mm": round(dist(pin, projected), 9),
     }
+    if within_resolution:
+        result["pin1"]["within_resolution"] = {
+            "vector_error_mm": round(residual, 9), "vector_tolerance_mm": VECTOR_TOL_MM,
+            "direction_cap_deg": DIRECTION_CAP_DEG,
+        }
     return result
 
 
