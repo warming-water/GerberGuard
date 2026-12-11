@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "fixture_id": "E0_USB_HUB",
+  "source": {
+    "project": "USB拓展坞",
+    "board": "USB拓展坞PCB",
+    "editor": "JLCEDA Pro",
+    "editor_version": "4.1.126",
+    "schematic_netlist_format": "JLCEDA JSON",
+    "captured_at_utc": "2026-12-11T05:28:20.538967+00:00",
+    "artifact_formats": {
+      "epro2_project": "JLCEDA Pro EPRO2 archive",
+      "pcb_reference": "GerberGuard PCB reference JSON, coordinates in mil",
+      "schematic_netlist": "JLCEDA JSON",
+      "gerber_zip": "ZIP containing Gerber layers and Excellon drill files",
+      "bill_of_materials": "UTF-16 TSV",
+      "placement": "UTF-16 TSV, coordinates in mm"
+    }
+  },
+  "inventory": {
+    "copper_layers": 2,
+    "components": 25,
+    "component_pads": 106,
+    "named_pcb_nets_on_component_pads": 20,
+    "vias": 62,
+    "pours": 2,
+    "drc_state": "passed",
+    "drc_violations": 0,
+    "drc_failed_rules": 0,
+    "ratline_calculation": "active",
+    "ratlines": 0
+  },
+  "checksums": {
+    "epro2_project": {
+      "path": "design/usb-hub.epro2",
+      "bytes": 84274,
+      "sha256": "09d12426fcacddc86002b7c2c8b7b3bd5ca2d798e38f705bbd7811a032d81d13"
+    },
+    "pcb_reference": {
+      "path": "design/pcb-reference.json",
+      "bytes": 21922,
+      "sha256": "08263d7c1fc9d2abc6d94cd798fdabb3f8b5538fc6e672610a442c668df179b2"
+    },
+    "schematic_netlist": {
+      "path": "design/schematic-netlist.json",
+      "bytes": 53423,
+      "sha256": "789f10d52299e2bea781d12f519a1fc3cd5b8e0eacdc340e9b8ca62e5ccb6389"
+    },
+    "gerber_zip": {
+      "path": "manufacturing/gerber.zip",
+      "bytes": 84836,
+      "sha256": "56bfa759e372c9e5a608f2d55c81c7366874a457b1439be8d80787fe82326961"
+    },
+    "bill_of_materials": {
+      "path": "manufacturing/bom.tsv",
+      "bytes": 1384,
+      "sha256": "cfc92ac2c5e2fc9f6566941a2ac3f0cf9e6960330ac3fb7830ce8f890dd321ae"
+    },
+    "placement": {
+      "path": "manufacturing/cpl.tsv",
+      "bytes": 7916,
+      "sha256": "2e2e1bdf2eeeeecddf96870d4444bd37a3d9960d25e9568b2bd1f712fa95cdd5"
+    }
+  }
+}

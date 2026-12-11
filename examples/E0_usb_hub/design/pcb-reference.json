@@ -1,0 +1,1095 @@
+{
+  "schema_version": 1,
+  "pcb": "USB拓展坞PCB",
+  "coordinate_system": {
+    "unit": "mil",
+    "origin": "pcb_data_origin",
+    "canvas_origin_offset": {
+      "offsetX": 0,
+      "offsetY": 0
+    }
+  },
+  "copper_layers": [
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "TOP"
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "BOTTOM"
+    }
+  ],
+  "outline": {
+    "layer": 11,
+    "polylines": [
+      [
+        "R",
+        0,
+        0.004,
+        1181.1024,
+        3937.0079,
+        0,
+        118.1102
+      ]
+    ],
+    "lines": [],
+    "arcs": []
+  },
+  "components": [
+    {
+      "ref": "C1",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 1,
+      "x": 133.7315,
+      "y": -2152.6313,
+      "rotation_deg": 180,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 173.1,
+          "y": -2152.6,
+          "net": "$1N825"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 94.4,
+          "y": -2152.6,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "C2",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 1,
+      "x": 136.0622,
+      "y": -2054.504,
+      "rotation_deg": 180,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 175.4,
+          "y": -2054.5,
+          "net": "$1N802"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 96.7,
+          "y": -2054.5,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "C3",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 1,
+      "x": 449.7075,
+      "y": -473.996,
+      "rotation_deg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 410.3,
+          "y": -474,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 489.1,
+          "y": -474,
+          "net": "VCC5V"
+        }
+      ]
+    },
+    {
+      "ref": "C4",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 1,
+      "x": 449.7075,
+      "y": -598.996,
+      "rotation_deg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 410.3,
+          "y": -599,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 489.1,
+          "y": -599,
+          "net": "VCC5V"
+        }
+      ]
+    },
+    {
+      "ref": "C5",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 1,
+      "x": 95.4322,
+      "y": -1924.5589999999997,
+      "rotation_deg": -90.00000000000001,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 95.4,
+          "y": -1885.2,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 95.4,
+          "y": -1963.9,
+          "net": "+5V"
+        }
+      ]
+    },
+    {
+      "ref": "C6",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 2,
+      "x": 1020.0784999999998,
+      "y": -960.236,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 2,
+          "x": 1020.1,
+          "y": -999.6,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 2,
+          "x": 1020.1,
+          "y": -920.9,
+          "net": "+5V"
+        }
+      ]
+    },
+    {
+      "ref": "C7",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 2,
+      "x": 919.764,
+      "y": -960.0784999999998,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 2,
+          "x": 919.8,
+          "y": -999.4,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 2,
+          "x": 919.8,
+          "y": -920.7,
+          "net": "+5V"
+        }
+      ]
+    },
+    {
+      "ref": "C8",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 2,
+      "x": 1032.736,
+      "y": -1842.5785,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 2,
+          "x": 1032.7,
+          "y": -1881.9,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 2,
+          "x": 1032.7,
+          "y": -1803.2,
+          "net": "+5V"
+        }
+      ]
+    },
+    {
+      "ref": "C9",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 2,
+      "x": 917.4215000000002,
+      "y": -1842.736,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 2,
+          "x": 917.4,
+          "y": -1882.1,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 2,
+          "x": 917.4,
+          "y": -1803.4,
+          "net": "+5V"
+        }
+      ]
+    },
+    {
+      "ref": "C10",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 2,
+      "x": 1026.63,
+      "y": -2726.7875,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 2,
+          "x": 1026.6,
+          "y": -2766.2,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 2,
+          "x": 1026.6,
+          "y": -2687.4,
+          "net": "+5V"
+        }
+      ]
+    },
+    {
+      "ref": "C11",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 2,
+      "x": 913.2124999999999,
+      "y": -2726.63,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 2,
+          "x": 913.2,
+          "y": -2766,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 2,
+          "x": 913.2,
+          "y": -2687.3,
+          "net": "+5V"
+        }
+      ]
+    },
+    {
+      "ref": "C12",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 2,
+      "x": 1030.1575,
+      "y": -3603.4175,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 2,
+          "x": 1030.2,
+          "y": -3642.8,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 2,
+          "x": 1030.2,
+          "y": -3564,
+          "net": "+5V"
+        }
+      ]
+    },
+    {
+      "ref": "C13",
+      "name": "={Value}",
+      "footprint": "C0805",
+      "footprint_id": "382e949e3f9b4b39bd9b778174c5af32",
+      "layer": 2,
+      "x": 920.1575,
+      "y": -3603.4175,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 2,
+          "x": 920.2,
+          "y": -3642.8,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 2,
+          "x": 920.2,
+          "y": -3564,
+          "net": "+5V"
+        }
+      ]
+    },
+    {
+      "ref": "LED1",
+      "name": "",
+      "footprint": "LED_0805",
+      "footprint_id": "db1a804886774748bac8c6ba7c05f3a3",
+      "layer": 1,
+      "x": 568.8635,
+      "y": -1141.5425,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 568.7,
+          "y": -1186.8,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 568.7,
+          "y": -1100.2,
+          "net": "$1N2448"
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "name": "={Value}",
+      "footprint": "R0805",
+      "footprint_id": "0694ccfd6e164a2d99197d91b63f63a6",
+      "layer": 1,
+      "x": 945,
+      "y": -205,
+      "rotation_deg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 905.6,
+          "y": -205,
+          "net": "CC1"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 984.4,
+          "y": -205,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "name": "={Value}",
+      "footprint": "R0805",
+      "footprint_id": "0694ccfd6e164a2d99197d91b63f63a6",
+      "layer": 1,
+      "x": 945,
+      "y": -305,
+      "rotation_deg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 905.6,
+          "y": -305,
+          "net": "CC2"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 984.4,
+          "y": -305,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "R3",
+      "name": "={Value}",
+      "footprint": "R0805",
+      "footprint_id": "0694ccfd6e164a2d99197d91b63f63a6",
+      "layer": 1,
+      "x": 528.5057,
+      "y": -956.254,
+      "rotation_deg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 489.1,
+          "y": -956.3,
+          "net": "+5V"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 567.9,
+          "y": -956.3,
+          "net": "$1N2448"
+        }
+      ]
+    },
+    {
+      "ref": "U1",
+      "name": "={Manufacturer Part}",
+      "footprint": "SOP-16_L10.0-W3.9-P1.27-LS6.0-BL",
+      "footprint_id": "90ce77dc7d00416db0eb6d54c635d8d1",
+      "layer": 1,
+      "x": 420,
+      "y": -2075,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 533.1,
+          "y": -2250,
+          "net": "DM4"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 533.1,
+          "y": -2200,
+          "net": "DP4"
+        },
+        {
+          "number": "3",
+          "layer": 1,
+          "x": 533.1,
+          "y": -2150,
+          "net": "DM3"
+        },
+        {
+          "number": "4",
+          "layer": 1,
+          "x": 533.1,
+          "y": -2100,
+          "net": "DP3"
+        },
+        {
+          "number": "5",
+          "layer": 1,
+          "x": 533.1,
+          "y": -2050,
+          "net": "DM2"
+        },
+        {
+          "number": "6",
+          "layer": 1,
+          "x": 533.1,
+          "y": -2000,
+          "net": "DP2"
+        },
+        {
+          "number": "7",
+          "layer": 1,
+          "x": 533.1,
+          "y": -1950,
+          "net": "DM1"
+        },
+        {
+          "number": "8",
+          "layer": 1,
+          "x": 533.1,
+          "y": -1900,
+          "net": "DP1"
+        },
+        {
+          "number": "9",
+          "layer": 1,
+          "x": 306.9,
+          "y": -1900,
+          "net": "DM"
+        },
+        {
+          "number": "10",
+          "layer": 1,
+          "x": 306.9,
+          "y": -1950,
+          "net": "DP"
+        },
+        {
+          "number": "11",
+          "layer": 1,
+          "x": 306.9,
+          "y": -2000,
+          "net": "+5V"
+        },
+        {
+          "number": "12",
+          "layer": 1,
+          "x": 306.9,
+          "y": -2050,
+          "net": "GND"
+        },
+        {
+          "number": "13",
+          "layer": 1,
+          "x": 306.9,
+          "y": -2100,
+          "net": "$1N802"
+        },
+        {
+          "number": "14",
+          "layer": 1,
+          "x": 306.9,
+          "y": -2150,
+          "net": "$1N825"
+        },
+        {
+          "number": "15",
+          "layer": 1,
+          "x": 306.9,
+          "y": -2200,
+          "net": "$1N903"
+        },
+        {
+          "number": "16",
+          "layer": 1,
+          "x": 306.9,
+          "y": -2250,
+          "net": "$1N907"
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "name": "={Manufacturer Part}",
+      "footprint": "F1206",
+      "footprint_id": "fc5bafdeaee04f73886be2094ff8e4a4",
+      "layer": 1,
+      "x": 489.7357,
+      "y": -775.6690000000001,
+      "rotation_deg": -90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 489.7,
+          "y": -718.8,
+          "net": "VCC5V"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 489.7,
+          "y": -832.6,
+          "net": "+5V"
+        }
+      ]
+    },
+    {
+      "ref": "USB1",
+      "name": "={Manufacturer Part}",
+      "footprint": "USB-C-SMD_KH-TYPE-C-16P",
+      "footprint_id": "c573d673708747a981ce6f3afb60b02b",
+      "layer": 1,
+      "x": 590,
+      "y": -170,
+      "rotation_deg": 180,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 12,
+          "x": 760.1,
+          "y": -239.5,
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "layer": 12,
+          "x": 419.9,
+          "y": -239.5,
+          "net": "GND"
+        },
+        {
+          "number": "3",
+          "layer": 12,
+          "x": 760.1,
+          "y": -74.9,
+          "net": "GND"
+        },
+        {
+          "number": "4",
+          "layer": 12,
+          "x": 419.9,
+          "y": -74.9,
+          "net": "GND"
+        },
+        {
+          "number": "A1",
+          "layer": 1,
+          "x": 721.9,
+          "y": -265.1,
+          "net": "GND"
+        },
+        {
+          "number": "A4",
+          "layer": 1,
+          "x": 690.4,
+          "y": -265.1,
+          "net": "VCC5V"
+        },
+        {
+          "number": "A5",
+          "layer": 1,
+          "x": 639.2,
+          "y": -265.1,
+          "net": "CC1"
+        },
+        {
+          "number": "A6",
+          "layer": 1,
+          "x": 599.8,
+          "y": -265.1,
+          "net": "DP"
+        },
+        {
+          "number": "A7",
+          "layer": 1,
+          "x": 580.2,
+          "y": -265.1,
+          "net": "DM"
+        },
+        {
+          "number": "A8",
+          "layer": 1,
+          "x": 540.8,
+          "y": -265.1,
+          "net": null
+        },
+        {
+          "number": "A9",
+          "layer": 1,
+          "x": 489.6,
+          "y": -265.1,
+          "net": "VCC5V"
+        },
+        {
+          "number": "A12",
+          "layer": 1,
+          "x": 458.1,
+          "y": -265.1,
+          "net": "GND"
+        },
+        {
+          "number": "B1",
+          "layer": 1,
+          "x": 469.9,
+          "y": -265.1,
+          "net": "GND"
+        },
+        {
+          "number": "B4",
+          "layer": 1,
+          "x": 501.4,
+          "y": -265.1,
+          "net": "VCC5V"
+        },
+        {
+          "number": "B5",
+          "layer": 1,
+          "x": 521.1,
+          "y": -265.1,
+          "net": "CC2"
+        },
+        {
+          "number": "B6",
+          "layer": 1,
+          "x": 560.5,
+          "y": -265.1,
+          "net": "DM"
+        },
+        {
+          "number": "B7",
+          "layer": 1,
+          "x": 619.5,
+          "y": -265.1,
+          "net": "DP"
+        },
+        {
+          "number": "B8",
+          "layer": 1,
+          "x": 658.9,
+          "y": -265.1,
+          "net": null
+        },
+        {
+          "number": "B9",
+          "layer": 1,
+          "x": 678.6,
+          "y": -265.1,
+          "net": "VCC5V"
+        },
+        {
+          "number": "B12",
+          "layer": 1,
+          "x": 710.1,
+          "y": -265.1,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "USB2",
+      "name": "={Manufacturer Part}",
+      "footprint": "USB-A-SMD_WT_C9900004571",
+      "footprint_id": "5793b043fdae4238b573f87e2b24042b",
+      "layer": 1,
+      "x": 960,
+      "y": -743.9648,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 800.6,
+          "y": -881.8,
+          "net": "+5V"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 800.6,
+          "y": -783.3,
+          "net": "DM1"
+        },
+        {
+          "number": "3",
+          "layer": 1,
+          "x": 800.6,
+          "y": -704.6,
+          "net": "DP1"
+        },
+        {
+          "number": "4",
+          "layer": 1,
+          "x": 800.6,
+          "y": -606.2,
+          "net": "GND"
+        },
+        {
+          "number": "5",
+          "layer": 1,
+          "x": 879.3,
+          "y": -1044.2,
+          "net": "GND"
+        },
+        {
+          "number": "6",
+          "layer": 1,
+          "x": 1119.5,
+          "y": -1044.2,
+          "net": "GND"
+        },
+        {
+          "number": "7",
+          "layer": 1,
+          "x": 1119.5,
+          "y": -443.8,
+          "net": "GND"
+        },
+        {
+          "number": "8",
+          "layer": 1,
+          "x": 879.3,
+          "y": -443.8,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "USB3",
+      "name": "={Manufacturer Part}",
+      "footprint": "USB-A-SMD_WT_C9900004571",
+      "footprint_id": "5793b043fdae4238b573f87e2b24042b",
+      "layer": 1,
+      "x": 960,
+      "y": -1620.9766,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 800.6,
+          "y": -1758.8,
+          "net": "+5V"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 800.6,
+          "y": -1660.4,
+          "net": "DM2"
+        },
+        {
+          "number": "3",
+          "layer": 1,
+          "x": 800.6,
+          "y": -1581.6,
+          "net": "DP2"
+        },
+        {
+          "number": "4",
+          "layer": 1,
+          "x": 800.6,
+          "y": -1483.2,
+          "net": "GND"
+        },
+        {
+          "number": "5",
+          "layer": 1,
+          "x": 879.3,
+          "y": -1921.2,
+          "net": "GND"
+        },
+        {
+          "number": "6",
+          "layer": 1,
+          "x": 1119.5,
+          "y": -1921.2,
+          "net": "GND"
+        },
+        {
+          "number": "7",
+          "layer": 1,
+          "x": 1119.5,
+          "y": -1320.8,
+          "net": "GND"
+        },
+        {
+          "number": "8",
+          "layer": 1,
+          "x": 879.3,
+          "y": -1320.8,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "USB4",
+      "name": "={Manufacturer Part}",
+      "footprint": "USB-A-SMD_WT_C9900004571",
+      "footprint_id": "5793b043fdae4238b573f87e2b24042b",
+      "layer": 1,
+      "x": 960,
+      "y": -2497.9883,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 800.6,
+          "y": -2635.8,
+          "net": "+5V"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 800.6,
+          "y": -2537.4,
+          "net": "DM3"
+        },
+        {
+          "number": "3",
+          "layer": 1,
+          "x": 800.6,
+          "y": -2458.6,
+          "net": "DP3"
+        },
+        {
+          "number": "4",
+          "layer": 1,
+          "x": 800.6,
+          "y": -2360.2,
+          "net": "GND"
+        },
+        {
+          "number": "5",
+          "layer": 1,
+          "x": 879.3,
+          "y": -2798.2,
+          "net": "GND"
+        },
+        {
+          "number": "6",
+          "layer": 1,
+          "x": 1119.5,
+          "y": -2798.2,
+          "net": "GND"
+        },
+        {
+          "number": "7",
+          "layer": 1,
+          "x": 1119.5,
+          "y": -2197.8,
+          "net": "GND"
+        },
+        {
+          "number": "8",
+          "layer": 1,
+          "x": 879.3,
+          "y": -2197.8,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "USB5",
+      "name": "={Manufacturer Part}",
+      "footprint": "USB-A-SMD_WT_C9900004571",
+      "footprint_id": "5793b043fdae4238b573f87e2b24042b",
+      "layer": 1,
+      "x": 960,
+      "y": -3375,
+      "rotation_deg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 800.6,
+          "y": -3512.8,
+          "net": "+5V"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 800.6,
+          "y": -3414.4,
+          "net": "DM4"
+        },
+        {
+          "number": "3",
+          "layer": 1,
+          "x": 800.6,
+          "y": -3335.6,
+          "net": "DP4"
+        },
+        {
+          "number": "4",
+          "layer": 1,
+          "x": 800.6,
+          "y": -3237.2,
+          "net": "GND"
+        },
+        {
+          "number": "5",
+          "layer": 1,
+          "x": 879.3,
+          "y": -3675.2,
+          "net": "GND"
+        },
+        {
+          "number": "6",
+          "layer": 1,
+          "x": 1119.5,
+          "y": -3675.2,
+          "net": "GND"
+        },
+        {
+          "number": "7",
+          "layer": 1,
+          "x": 1119.5,
+          "y": -3074.8,
+          "net": "GND"
+        },
+        {
+          "number": "8",
+          "layer": 1,
+          "x": 879.3,
+          "y": -3074.8,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "X1",
+      "name": "={Value}",
+      "footprint": "CRYSTAL-SMD_L5.0-W3.2",
+      "footprint_id": "a40e130145df487798ac72e4640519b1",
+      "layer": 1,
+      "x": 140,
+      "y": -2425,
+      "rotation_deg": -90,
+      "pads": [
+        {
+          "number": "1",
+          "layer": 1,
+          "x": 140,
+          "y": -2344.3,
+          "net": "$1N903"
+        },
+        {
+          "number": "2",
+          "layer": 1,
+          "x": 140,
+          "y": -2505.7,
+          "net": "$1N907"
+        }
+      ]
+    }
+  ],
+  "eda_checks": {
+    "drc_state": "passed",
+    "drc_violations": 0,
+    "drc_failed_rules": 0,
+    "ratline_calculation": "active",
+    "ratlines": 0
+  },
+  "inventory": {
+    "vias": 62,
+    "pours": 2
+  }
+}
