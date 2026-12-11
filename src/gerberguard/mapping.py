@@ -5,6 +5,8 @@ from math import dist, isfinite
 
 from shapely import MultiPolygon, Point, STRtree
 
+from gerberguard.outline import reference_bounds
+
 MIL_MM = 0.0254
 OUTLINE_TOL_MM = 0.005
 DRILL_TOL_MM = 0.005
@@ -28,13 +30,7 @@ def alignment(reference, physical):
             or offset["offsetX"] != 0 or offset["offsetY"] != 0 or physical["unit"] != "mm"
             or physical["axes"] != "manufacturing X right, Y up; original origin retained"):
         raise ValueError("unsupported units, axes or origin offset")
-    outline = reference["outline"]
-    if len(outline["polylines"]) != 1 or outline["arcs"] or outline["lines"]:
-        raise ValueError("expected a single rectangular PCB outline")
-    kind, left, top, width, height, angle, *_ = outline["polylines"][0]
-    if kind != "R" or angle != 0 or width <= 0 or height <= 0:
-        raise ValueError("unsupported PCB outline or rotation")
-    expected = [v * MIL_MM for v in (left, top - height, left + width, top)]
+    expected = reference_bounds(reference["outline"], MIL_MM)
     actual = area(physical["board_polygons_mm"]).bounds
     if not all(map(isfinite, expected)):
         raise ValueError("nonfinite PCB outline")
@@ -68,7 +64,7 @@ class CopperIndex:
         if (len(self.owners) != len(self.islands) or len(set(components)) != len(components)
                 or sorted(declared) != sorted(self.owners.items())
                 or set(components) != set(self.owners.values())
-                or not set(self.layers.values()) <= {"top_copper", "bottom_copper"}):
+                or not set(self.layers.values()) <= set(physical["summary"]["islands"])):
             raise ValueError("inconsistent island/component membership")
         self.drills = physical["drill_contacts"]
         for drill in self.drills:
@@ -89,7 +85,8 @@ class CopperIndex:
                 reason = "multiple_drills"
             elif not drills[0]["plated"]:
                 reason = "nonplated_drill"
-            elif not drills[0]["bridges_layers"] or len({self.layers[key] for key in hits}) != 2:
+            elif not drills[0]["bridges_layers"] or not {"top_copper", "bottom_copper"} <= {
+                    self.layers[key] for key in hits}:
                 reason = "no_cross_layer_contact"
         elif layer in ("top_copper", "bottom_copper"):
             # Search only actual copper under the pad center, never a nearest net.
@@ -115,10 +112,13 @@ class CopperIndex:
 
 def map_pads(reference, physical):
     transform = alignment(reference, physical)
-    layers = {layer["type"]: layer["id"] for layer in reference["copper_layers"]}
-    if (len(reference["copper_layers"]) != 2 or set(layers) != {"TOP", "BOTTOM"}
-            or len({*layers.values(), MULTILAYER}) != 3):
-        raise ValueError("expected two distinct copper layers")
+    stack = reference["copper_layers"]
+    layers = {layer["type"]: layer["id"] for layer in stack}
+    expected = {"top_copper", "bottom_copper", *(f"inner_{i}" for i in range(1, len(stack)-1))}
+    if (sorted(layer["type"] for layer in stack) != sorted(["TOP", "BOTTOM"] + ["SIGNAL"] * (len(stack)-2))
+            or len({MULTILAYER, *(layer["id"] for layer in stack)}) != len(stack)+1
+            or set(physical["summary"]["islands"]) != expected):
+        raise ValueError("PCB copper stack does not match manufacturing layers")
     roles = {layers["TOP"]: "top_copper", layers["BOTTOM"]: "bottom_copper", MULTILAYER: "multilayer"}
     index = CopperIndex(physical)
     items = [(c["ref"], p) for c in reference["components"] for p in c["pads"]]

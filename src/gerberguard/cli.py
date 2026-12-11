@@ -14,6 +14,7 @@ from shapely.errors import ShapelyError
 from gerberguard.audit import audit
 from gerberguard.audit_report import render_audit, show_diagram
 from gerberguard.audit_svg import evidence_svg
+from gerberguard.benchmark import benchmark
 from gerberguard.component_preview import render_components
 from gerberguard.comparison import compare
 from gerberguard.connectivity import reconstruct
@@ -120,7 +121,19 @@ def main(argv: list[str] | None = None) -> int:
     experiment.add_argument("--repeat", type=int, default=1, help="Number of complete rounds (default 1).")
     experiment.add_argument("--examples", type=Path, default=Path("examples"), help="Root of frozen examples.")
     experiment.add_argument("--output", type=Path, help="Default: output/experiments/<case>.")
+    bench = commands.add_parser("benchmark", help="Run local PCB checks with stage timings.")
+    bench.add_argument("--input", type=Path, nargs="+", required=True,
+                       help="Board directories containing reference.json, cpl.tsv and gerber.zip.")
+    bench.add_argument("--output", type=Path, default=Path("output/benchmark"))
     args = parser.parse_args(argv)
+
+    if args.command == "benchmark":
+        try:
+            rows = benchmark(args.input, args.output)
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"Cannot write benchmark: {error}\n")
+        print(args.output / "summary.md")
+        return 0 if all(row["passed"] for row in rows) else 2
 
     if args.command == "experiment":
         output = args.output or Path("output/experiments") / args.case

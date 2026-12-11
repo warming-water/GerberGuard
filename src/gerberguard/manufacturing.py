@@ -1,7 +1,7 @@
 """Parse a JLCEDA Pro manufacturing ZIP into ordered, millimeter geometry."""
 
 from collections import Counter
-from math import isfinite
+from math import cos, isfinite, sin
 from pathlib import Path, PurePosixPath
 import re
 from struct import error as StructError
@@ -9,6 +9,8 @@ import warnings
 from zipfile import BadZipFile, ZipFile, ZipInfo
 
 from gerbonara import ExcellonFile, GerberFile
+from gerbonara import graphic_primitives as gp
+from gerbonara.apertures import ApertureMacroInstance
 from gerbonara.apertures import CircleAperture, ExcellonTool, ObroundAperture, RectangleAperture
 from gerbonara.graphic_objects import Arc, Flash, Line, Region
 from gerbonara.utils import MM, arc_bounds
@@ -49,7 +51,10 @@ def package_members(archive: ZipFile) -> tuple[dict[str, ZipInfo], list[ZipInfo]
         if member.is_dir():
             continue
         suffix = PurePosixPath(member.filename).suffix.lower()
-        if suffix not in LAYER_EXTENSIONS and suffix != ".drl":
+        inner = re.fullmatch(r"\.g([1-9][0-9]*)", suffix)
+        if not inner and suffix not in LAYER_EXTENSIONS and suffix != ".drl":
+            if "innerlayer" in PurePosixPath(member.filename).stem.lower():
+                raise ManufacturingError(f"unrecognized inner layer: {member.filename}")
             continue
         if member.filename.casefold() in names:
             raise ManufacturingError(f"duplicate archive member: {member.filename}")
@@ -57,7 +62,7 @@ def package_members(archive: ZipFile) -> tuple[dict[str, ZipInfo], list[ZipInfo]
         if suffix == ".drl":
             drills.append(member)
         else:
-            role = LAYER_EXTENSIONS[suffix]
+            role = f"inner_{inner[1]}" if inner else LAYER_EXTENSIONS[suffix]
             if role in layers:
                 raise ManufacturingError(f"multiple files match {role}: {member.filename}")
             layers[role] = member
@@ -135,6 +140,34 @@ def segment(start, end, clockwise=None, center=None) -> dict:
             raise ManufacturingError("arc center coincides with an endpoint")
         geometry.update(kind="arc", center=point(center), clockwise=clockwise)
     return geometry
+
+
+def macro_objects(obj):
+    """Expand additive flashes only. A subtractive primitive needs its own mask."""
+    polarity = "dark" if obj.polarity_dark else "clear"
+    primitives = list(obj.to_primitives(unit=MM))
+    if not primitives or any(p.polarity_dark != obj.polarity_dark for p in primitives):
+        raise ManufacturingError("empty or subtractive aperture macro")
+    for p in primitives:
+        if isinstance(p, gp.Circle):
+            yield {"kind": "flash", "at": point((p.x, p.y)), "polarity": polarity,
+                   "aperture": {"shape": "circle", "diameter": positive(2 * p.r)}}
+            continue
+        if isinstance(p, gp.Rectangle):
+            w, h = positive(p.w) / 2, positive(p.h) / 2
+            c, s = cos(p.rotation), sin(p.rotation)
+            vertices = [(p.x + c*x - s*y, p.y + s*x + c*y)
+                        for x, y in [(-w, -h), (w, -h), (w, h), (-w, h)]]
+        elif isinstance(p, gp.ArcPoly) and not any(p.arc_centers):
+            vertices = list(p.outline)
+            if vertices and vertices[0] == vertices[-1]:
+                vertices.pop()
+        else:
+            raise ManufacturingError("unsupported macro primitive")
+        if len(vertices) < 3:
+            raise ManufacturingError("degenerate macro outline")
+        yield {"kind": "region", "polarity": polarity,
+               "segments": [segment(a, b) for a, b in zip(vertices, vertices[1:] + vertices[:1])]}
 
 
 def gerber_object(obj) -> dict:
@@ -219,7 +252,12 @@ def parse_layer(archive: ZipFile, member: ZipInfo, role: str) -> dict:
         ):
             raise ManufacturingError("negative Gerber file polarity is outside the supported input profile")
         settings = input_format(file)
-        objects = [gerber_object(obj) for obj in file.objects]
+        objects = []
+        for obj in file.objects:
+            if isinstance(obj, Flash) and isinstance(obj.aperture, ApertureMacroInstance):
+                objects.extend(macro_objects(obj))
+            else:
+                objects.append(gerber_object(obj))
         if not objects:
             raise ManufacturingError("Gerber layer contains no geometry")
         layer = {
@@ -310,13 +348,22 @@ def parse_drills(archive: ZipFile, members: list[ZipInfo]) -> dict:
     }
 
 
-def parse_manufacturing(path: Path) -> dict:
+def parse_manufacturing(path: Path, *, through_stack=False) -> dict:
     try:
         with ZipFile(path) as archive:
             members, drills = package_members(archive)
-            layers = {
-                role: parse_layer(archive, members[role], role) for role in LAYER_EXTENSIONS.values()
-            }
+            inner = [f"inner_{i+1}" for i in range(len(members) - len(LAYER_EXTENSIONS))]
+            if inner:
+                if not through_stack:
+                    raise ManufacturingError("inner copper requires the benchmark command")
+                if not set(inner) <= members.keys():
+                    raise ManufacturingError("inner copper numbering must start at G1 without gaps")
+                for drill in drills:
+                    if not re.fullmatch(r"Drill_(?:N?PTH)_Through(?:_Via)?\.drl",
+                                        PurePosixPath(drill.filename).name, re.I):
+                        raise ManufacturingError("multilayer benchmark requires explicit Through drills")
+            layers = {role: parse_layer(archive, members[role], role)
+                      for role in (*LAYER_EXTENSIONS.values(), *inner)}
             return {
                 "schema_version": 1,
                 "source_archive": path.name,

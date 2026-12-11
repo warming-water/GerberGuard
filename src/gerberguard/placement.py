@@ -108,7 +108,11 @@ def check_part(part, row, side):
 
 
 def check_placement(reference, rows):
-    sides = {layer["id"]: {"TOP": "T", "BOTTOM": "B"}[layer["type"]] for layer in reference["copper_layers"]}
+    faces = {"TOP": "T", "BOTTOM": "B"}
+    sides = {layer["id"]: faces[layer["type"]] for layer in reference["copper_layers"]
+             if layer["type"] in faces}
+    if len(sides) != 2 or set(sides.values()) != {"T", "B"}:
+        raise ValueError("expected distinct top and bottom assembly layers")
     parts = {part["ref"]: part for part in reference["components"]}
     if not parts or len(parts) != len(reference["components"]):
         raise ValueError("empty PCB or duplicate designators")
