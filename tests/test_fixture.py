@@ -106,7 +106,7 @@ def test_manufacturing_tables_are_utf16_tab_separated():
     ("args", "expected"),
     [
         (["--help"], "verify-fixture"),
-        (["--version"], "gerberguard 0.2.0"),
+        (["--version"], "gerberguard 0.3.0"),
         (["verify-fixture", str(E0)], "E0_USB_HUB: verified 6 files"),
     ],
 )

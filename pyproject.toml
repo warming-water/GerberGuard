@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gerberguard"
-version = "0.2.0"
+version = "0.3.0"
 description = "PCB manufacturing package verification for JLCEDA Pro"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["gerbonara==1.6.3"]
+dependencies = ["gerbonara==1.6.3", "shapely==2.1.2"]
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]

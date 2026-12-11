@@ -39,6 +39,24 @@ gerberguard parse --input examples/E0_usb_hub/manufacturing/gerber.zip --output 
 
 62 个过孔在总金属化钻孔和单独过孔文件中各出现一次。结果合并同位置、孔径及镀孔类型完全相同的记录，并保留两份文件及其记录序号。预览以同一个顶视坐标展示正反面，放大 SVG 可查看焊盘、铜区和槽孔。
 
+## 重跑物理连通分量反建
+
+先运行上面的解析命令，或直接使用仓库中已冻结的几何。
+
+```powershell
+gerberguard reconstruct --input examples/E0_usb_hub/parsed/geometry.json --output output/E0_connectivity
+```
+
+查看 [分量数据](connectivity/components.json) 和 [双层着色图](connectivity/preview.svg)。顶层 28 个铜区、底层 3 个铜区经孔壁连接后得到 22 个分量。其中 19 个仅在顶层，另外 3 个跨层。62 个金属化圆孔和 4 个金属化槽孔均接触两层铜，14 个非金属化孔只扣除铜面积，不参与连接。
+
+| 跨层分量 | 顶层铜区 | 底层铜区 | 金属化孔槽数 |
+|---|---|---|---|
+| C001 | T001、T002 | B001 | 59 |
+| C002 | T003、T021、T022、T023、T024 | B002 | 5 |
+| C016 | T025、T026 | B003 | 2 |
+
+同一对铜区可以通过多个孔连接。分量计数包含所有剩余铜区，尚未建立焊盘与网络的对应关系，不能据此判定开路或短路。
+
 ## 重采集
 
 在嘉立创 EDA 专业版中登录并打开有权读取的工程，保证 CLI 可用。评委可先导入此目录的 `design/usb-hub.epro2`，再使用导入后工程的 UUID 运行以下命令。采集脚本会打开独立会话并在完成后关闭，将文件写入新的目录。

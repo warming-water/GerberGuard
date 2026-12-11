@@ -1,5 +1,11 @@
 # 变更记录
 
+## 0.3.0
+
+- 新增 `reconstruct` 命令，从双层制造几何反建同层铜区和金属化孔槽连接。
+- 输出 `components.json` 和按分量着色的 `preview.svg`，保留多边形、孔壁接触及输入哈希。
+- 增加小样例和 USB 拓展坞 E0 回归测试，公开 E0 的 22 个物理连通分量。
+
 ## 0.2.0
 
 - 新增 `parse` 命令，读取嘉立创 EDA 导出的 Gerber 和 Excellon ZIP。
