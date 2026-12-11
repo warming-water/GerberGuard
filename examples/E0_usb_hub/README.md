@@ -22,6 +22,23 @@ gerberguard verify-fixture examples/E0_usb_hub
 
 预期验证 6 个文件。E0 端到端连通性结果将在等价性比对阶段生成。
 
+## 重跑制造几何解析
+
+```powershell
+gerberguard parse --input examples/E0_usb_hub/manufacturing/gerber.zip --output output/E0_parsed
+```
+
+软件在指定目录生成 [geometry.json](parsed/geometry.json) 和 [preview.svg](parsed/preview.svg)。下表计数来自随仓库公开的同一份制造包。
+
+| 输入 | 解析结果 |
+|---|---|
+| 顶层铜 | 680 条直线、348 段圆弧、152 个闪光图形、8 个填充轮廓 |
+| 底层铜 | 200 条直线、131 段圆弧、82 个闪光图形、1 个填充轮廓 |
+| 板框 | 4 条直线和 4 段圆弧，中心线外廓 30 × 100 mm |
+| 钻孔 | 62 个金属化圆孔、14 个非金属化圆孔和 4 个金属化槽孔 |
+
+62 个过孔在总金属化钻孔和单独过孔文件中各出现一次。结果合并同位置、孔径及镀孔类型完全相同的记录，并保留两份文件及其记录序号。预览以同一个顶视坐标展示正反面，放大 SVG 可查看焊盘、铜区和槽孔。
+
 ## 重采集
 
 在嘉立创 EDA 专业版中登录并打开有权读取的工程，保证 CLI 可用。评委可先导入此目录的 `design/usb-hub.epro2`，再使用导入后工程的 UUID 运行以下命令。采集脚本会打开独立会话并在完成后关闭，将文件写入新的目录。
