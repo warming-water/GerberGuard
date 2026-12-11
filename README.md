@@ -6,7 +6,11 @@
 
 ## 当前进度
 
-当前版本为 0.5.0。GerberGuard 从 Gerber 和 Excellon 反建双层铜的物理连接，核验焊盘网络，再用真实 CPL 检查装配面、旋转角和一脚方向。
+当前版本为 0.6.0。GerberGuard 面向下单前复核制造包的硬件工程师。从 Gerber 和 Excellon 反建双层铜的物理连接，核验焊盘网络，再用真实 CPL 检查装配面、旋转角和一脚方向。嘉立创 EDA 专业版 CLI 负责采集原工程基准，公开样例可离线核验。
+
+**[四个可运行案例](#四个可运行案例) · [10 轮实测报告](examples/experiments/results/summary.md) · [逐次记录](examples/experiments/results/summary.json) · [目标验收表](#目标验收表)**
+
+![E3 对照图。橙色铜桥将 U1 的 DM4 和 DP4 焊盘短接](examples/experiments/results/E3/bridge.svg)
 
 [查看第五阶段完整核验报告](examples/stage5/report.md) · [读取 JSON 证据](examples/stage5/report.json)
 
@@ -22,21 +26,67 @@ E0 的 25 个位号均通过旋转角与一脚检查。在 CPL 副本上把 U1 �
 
 ## 快速开始
 
-使用 Python 3.12 或更新版本。在仓库根目录执行以下 PowerShell 命令。
+使用 Python 3.12 或更新版本。首次下载并安装时在 PowerShell 中执行以下命令。已下载仓库可从创建虚拟环境开始。
 
 ```powershell
+git clone https://github.com/warming-water/GerberGuard.git
+Set-Location GerberGuard
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[test]"
 .\.venv\Scripts\gerberguard.exe --help
 .\.venv\Scripts\gerberguard.exe --version
 .\.venv\Scripts\gerberguard.exe verify-fixture examples/E0_usb_hub
+.\.venv\Scripts\gerberguard.exe experiment all
+```
+
+打开 [公开实测报告](examples/experiments/results/summary.md) 或本机的 `output/experiments/all/summary.md` 查看结果。四个案例各跑一次时应全部符合预期，命令退出码为 0。复跑不需要登录 EDA 或调用大模型。
+
+## 四个可运行案例
+
+在仓库根目录执行以下任一行即可单独复现。每条命令自行准备输入，无需依次运行。安装后也可以在虚拟环境中用 `python -m gerberguard` 替代可执行文件。
+
+```powershell
+.\.venv\Scripts\gerberguard.exe experiment E0
+.\.venv\Scripts\gerberguard.exe experiment E1
+.\.venv\Scripts\gerberguard.exe experiment E2
+.\.venv\Scripts\gerberguard.exe experiment E3
+```
+
+| 案例 | 输入和变更 | 判定预期 | 运行证据 |
+|---|---|---|---|
+| E0 正常基线 | 原始 USB 拓展坞 Gerber ZIP、PCB 基准和 CPL | 106 个焊盘映射，20 个网络通过，25 个一脚可核验，无告警 | [E0 明细](examples/experiments/results/E0/evidence.json) |
+| E1 旋转角偏置 | 仅把 CPL 副本中的 U1 从 90° 改为 180° | 只报 U1，定位 U1.1，预测方向偏差 +90° | [E1 明细](examples/experiments/results/E1/evidence.json) |
+| E2 隔离槽缺失 | 独立平面样例，对照完整及删除 G85 指令的 NPTH 文件 | 有槽 12.312224 mm，缺槽 8.000000 mm。检出 S1 缺失及低于 10 mm 演示阈值 | [E2 明细](examples/experiments/results/E2/evidence.json) |
+| E3 铜皮短接 | 真实 ZIP 副本的 GTL 增加一条 0.2032 mm 宽的铜线 | 只报 DM4 与 DP4 短接，铜桥中心 (13.54049, −56.51500) mm，物理分量由 22 个变为 21 个 | [E3 明细](examples/experiments/results/E3/evidence.json) |
+
+每次执行默认写入 `output/experiments/<案例编号或 all>/`。查看 `summary.md` 汇总、`summary.json` 逐轮结果和各案例目录内的 `evidence.json` 首轮证据。可用 `--output` 指定其他目录。E1 与 E3 会在本机生成标记为测试用途的故障副本，**禁止将这些副本用于生产**。
+
+### 一键批量复跑与统计
+
+```powershell
+.\.venv\Scripts\gerberguard.exe experiment all --repeat 10 --output output/stage6-results
+```
+
+`experiment` 对照[冻结清单](examples/experiments/manifest.json)验收。检出预期故障属于成功，退出码 0。输入损坏或运行失败返回 1，实际结果偏离预期返回 2。直接用 `audit` 检查故障件时，检出故障会返回 2。详见[冻结方法和统计定义](examples/experiments/README.md)。
+
+| 实测项目 | E0 | E1 | E2 | E3 |
+|---|---:|---:|---:|---:|
+| 符合预期 | 10/10 | 10/10 | 10/10 | 10/10 |
+| 平均耗时 ms | 1892.808 | 1861.994 | 2.539 | 1926.657 |
+| P95 耗时 ms | 2115.273 | 1967.750 | 4.963 | 2013.648 |
+
+实测检出率 **100%（30/30）**，误报率 **0%（0/20）**，漏报 **0 次**。每轮有 3 组异常输入、2 组正常输入，E2 包含有槽与缺槽两个条件。10 轮复用了相同输入，仅说明本组样例的可重复性，不能据此估计其他板型的检出率。E2 只计两份槽样例的解析和计算，其他案例均重新解析整板。
+
+## 分步复核与自动化测试
+
+```powershell
 .\.venv\Scripts\gerberguard.exe parse --input examples/E0_usb_hub/manufacturing/gerber.zip --output output/E0_parsed
 .\.venv\Scripts\gerberguard.exe reconstruct --input output/E0_parsed/geometry.json --output output/E0_connectivity
 .\.venv\Scripts\gerberguard.exe compare --reference examples/E0_usb_hub/design/pcb-reference.json --components output/E0_connectivity/components.json --output output/E0_verification
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-安装后也可以在已激活的虚拟环境中使用 `python -m gerberguard`。样例完整性检查无需安装 EDA，成功时显示 `E0_USB_HUB: verified 6 files against manifest.json.` 并返回 0。缺文件、大小变化或哈希变化时返回 1。
+样例完整性检查成功时显示 `E0_USB_HUB: verified 6 files against manifest.json.` 并返回 0。缺文件、大小变化或哈希变化时返回 1。
 
 解析命令直接读取 ZIP，不需要 EDA 客户端。它输出 `geometry.json` 和 `preview.svg`。E0 的板框中心线为 30 × 100 mm，钻孔文件中 142 条记录合并为 80 个唯一几何特征。查看 [已生成的 E0 预览](examples/E0_usb_hub/parsed/preview.svg) 和 [几何数据](examples/E0_usb_hub/parsed/geometry.json)。
 
@@ -77,16 +127,16 @@ python -m venv .venv
 
 当前核验范围为 E0 所用的双层板和相同数据原点的矩形或圆角矩形板框。结论针对器件焊盘之间的连接关系，不涵盖焊盘完整形状和实板电测。
 
-## 目标验收
+## 目标验收表
 
 | 核验目标 | 样例 | 验收证据 | 当前状态 |
 |---|---|---|---|
-| 基线可重复读取 | E0 | 安装 CLI 后校验六个源文件与制造文件，全部哈希一致 | 第一阶段完成 |
-| 制造文件可解析 | E0 | 输出毫米坐标的双层铜、板框和钻孔几何及预览。核对绘图计数、孔槽坐标、镀孔类型和重复过孔 | 第二阶段完成 |
-| 从制造几何反建物理连接 | 小样例、E0 | 验证同层接触、钻孔切断和孔壁跨层连接，输出分量 JSON 和着色预览 | 第三阶段完成 |
-| 正常板焊盘网络等价 | E0 | 106/106 个焊盘唯一映射，20/20 个有名网络通过，短路、开路和未匹配均为 0 | 第四阶段完成 |
-| 旋转角修改可定位 | E1 | CPL 副本中仅 U1 偏转 +90°，定位至 U1.1，并输出预测偏移 | 第五阶段完成 |
-| 隔离槽缺失可定位 | E2 | 独立非金属化槽样例检出 S1 缺失，计算表面路径减少 4.312 mm | 第五阶段完成 |
-| 铜层短接可定位 | E3 | 只修改 Gerber 副本，定位原设计中两个独立网络及异常位置 | 计划 |
+| B1 旋转与一脚方向 | E1 | 仅 U1 告警，定位到 U1.1，预测偏移 7.484739 mm | 通过 |
+| B2 隔离槽与表面路径 | E2 | 指定几何下检出 S1 缺失，路径减少 4.312224 mm | 限定样例通过 |
+| B3 铜皮短路 | E3 | 真实 GTL 单处注入，检出 DM4、DP4 和铜桥坐标 | 通过 |
+| B4 正常基线 | E0 | 6 项原件哈希匹配，106/106 个焊盘、20/20 个网络、25/25 个位号通过，无告警 | 通过 |
+| B5 精度与耗时 | E0–E3 | [每轮原始数据](examples/experiments/results/summary.json)含检出、误报、漏报及耗时 | 本组完成 10 轮 |
+| B6 规模与支持边界 | E0 及后续工程 | 已验证双层、20 个有名网络、25 个器件。尚未实测上限 | 第七阶段待扩展 |
+| B7 独立与批量复现 | E0–E3 | 单条命令独立复跑，`experiment all` 批量执行，结果自动比对 | 通过 |
 
 样例数据的来源、坐标约定与导出方法见 [E0 说明](examples/E0_usb_hub/README.md)。开发顺序见 [路线图](ROADMAP.md)，当前验收记录见 [任务清单](TASKS.md)。

@@ -1,0 +1,130 @@
+{
+  "verdict": "different",
+  "connectivity": {
+    "islands": {
+      "top_copper": 27,
+      "bottom_copper": 3
+    },
+    "components": 21,
+    "cross_layer_components": 3,
+    "bridging_drills": 66,
+    "plated_drills": 66,
+    "nonplated_drills": 14
+  },
+  "network": {
+    "pads": 106,
+    "mapped": 106,
+    "coverage_percent": 100.0,
+    "named_pads": 104,
+    "mapped_named_pads": 104,
+    "named_nets": 20,
+    "verified_nets": 18,
+    "physical_components": 21,
+    "anchored_components": 21,
+    "shorts": 1,
+    "opens": 0,
+    "unmatched": 0,
+    "ambiguous": 0,
+    "unnamed": 2
+  },
+  "shorts": [
+    {
+      "component": "C004",
+      "nets": {
+        "DM4": [
+          "U1.1",
+          "USB5.2"
+        ],
+        "DP4": [
+          "U1.2",
+          "USB5.3"
+        ]
+      }
+    }
+  ],
+  "opens": [],
+  "unmatched": [],
+  "ambiguous": [],
+  "placement": {
+    "verdict": "equivalent",
+    "xy_tolerance_mm": 0.005,
+    "angle_tolerance_deg": 0.1,
+    "parts": 25,
+    "rows": 25,
+    "matched": 25,
+    "pin1_checked": 25,
+    "rotation_errors": [],
+    "different": [],
+    "unresolved": [],
+    "missing": [],
+    "extra": []
+  },
+  "affected_parts": [],
+  "last_top_object": {
+    "kind": "line",
+    "start": [
+      13.54049,
+      -57.15
+    ],
+    "end": [
+      13.54049,
+      -55.88
+    ],
+    "polarity": "dark",
+    "aperture": {
+      "shape": "circle",
+      "diameter": 0.2032
+    }
+  },
+  "bridges": [
+    {
+      "layer": "top_copper",
+      "component": "C004",
+      "original_components": [
+        "C008",
+        "C009"
+      ],
+      "nets": [
+        "DM4",
+        "DP4"
+      ],
+      "center_mm": [
+        13.54049,
+        -56.515
+      ],
+      "bounds_mm": [
+        13.43889,
+        -56.870005,
+        13.64209,
+        -56.159995
+      ],
+      "area_mm2": 0.144274032,
+      "polygons_mm": [
+        [
+          [
+            [
+              13.43889,
+              -56.159995
+            ],
+            [
+              13.64209,
+              -56.159995
+            ],
+            [
+              13.64209,
+              -56.870005
+            ],
+            [
+              13.43889,
+              -56.870005
+            ],
+            [
+              13.43889,
+              -56.159995
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}

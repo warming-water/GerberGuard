@@ -17,6 +17,8 @@ from gerberguard.audit_svg import evidence_svg
 from gerberguard.component_preview import render_components
 from gerberguard.comparison import compare
 from gerberguard.connectivity import reconstruct
+from gerberguard.experiment_report import render_summary
+from gerberguard.experiments import run_experiments
 from gerberguard.fixture import FixtureError, verify_fixture
 from gerberguard.manufacturing import ManufacturingError, parse_manufacturing
 from gerberguard.preview import render_preview
@@ -113,7 +115,26 @@ def main(argv: list[str] | None = None) -> int:
     full.add_argument("--rotate-test", metavar="REF", help="Also verify a +90 degree in-memory CPL copy.")
     full.add_argument("--missing-test", type=Path, help="Also verify a control Excellon file missing the slot.")
     full.add_argument("--output", required=True, type=Path, help="Directory for the complete audit.")
+    experiment = commands.add_parser("experiment", help="Replay frozen E0-E3 acceptance cases.")
+    experiment.add_argument("case", choices=["E0", "E1", "E2", "E3", "all"])
+    experiment.add_argument("--repeat", type=int, default=1, help="Number of complete rounds (default 1).")
+    experiment.add_argument("--examples", type=Path, default=Path("examples"), help="Root of frozen examples.")
+    experiment.add_argument("--output", type=Path, help="Default: output/experiments/<case>.")
     args = parser.parse_args(argv)
+
+    if args.command == "experiment":
+        output = args.output or Path("output/experiments") / args.case
+        try:
+            summary = run_experiments(args.examples, output, args.case, args.repeat)
+            (output / "summary.md").write_text(render_summary(summary), encoding="utf-8", newline="\n")
+        except (OSError, ValueError, KeyError, IndexError, TypeError, ArithmeticError, ShapelyError, csv.Error) as error:
+            parser.exit(1, f"Experiment failed: {error}\n")
+        for name, case in summary["cases"].items():
+            s = case["statistics"]
+            print(f"{name}: {s['passed']}/{s['runs']} matched, TP={s['tp']} FN={s['fn']} "
+                  f"FP={s['fp']} TN={s['tn']}, mean={s['timing_ms']['mean']:.3f} ms")
+        print(output / "summary.md")
+        return 0 if summary["passed"] else 2
 
     if args.command == "audit":
         start = perf_counter()

@@ -1,0 +1,1319 @@
+{
+  "suite": "GerberGuard-E0-E3-v1",
+  "manifest_sha256": "c4ed7d5d8ae142ddfdbdf2d6c318501376a5d37c8275bd7ef707f7a42d343d9b",
+  "repeat": 10,
+  "environment": {
+    "gerberguard": "0.6.0",
+    "python": "3.12.12",
+    "platform": "Windows",
+    "machine": "AMD64",
+    "shapely": "2.1.2",
+    "gerbonara": "1.6.3"
+  },
+  "passed": true,
+  "statistics": {
+    "tp": 30,
+    "fn": 0,
+    "tn": 20,
+    "fp": 0,
+    "extra_events": 0,
+    "runs": 40,
+    "passed": 40,
+    "detection_percent": 100.0,
+    "false_positive_percent": 0.0,
+    "timing_ms": {
+      "min": 1.3774,
+      "mean": 1420.999433,
+      "median": 1856.85615,
+      "p95": 1967.7503,
+      "max": 2115.2729,
+      "total": 56839.9773
+    }
+  },
+  "cases": {
+    "E0": {
+      "title": "USB 拓展坞原板",
+      "expected": {
+        "original": {
+          "events": [],
+          "mapped": 106,
+          "verified_nets": 20,
+          "components": 22,
+          "pin1_checked": 25
+        }
+      },
+      "inputs_sha256": {
+        "reference": "08263d7c1fc9d2abc6d94cd798fdabb3f8b5538fc6e672610a442c668df179b2",
+        "cpl": "2e2e1bdf2eeeeecddf96870d4444bd37a3d9960d25e9568b2bd1f712fa95cdd5",
+        "gerber": "56bfa759e372c9e5a608f2d55c81c7366874a457b1439be8d80787fe82326961"
+      },
+      "runs": [
+        {
+          "trial": 1,
+          "elapsed_ms": 1919.3731,
+          "observed": {
+            "original": {
+              "events": [],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 0,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 2,
+          "elapsed_ms": 1944.0738,
+          "observed": {
+            "original": {
+              "events": [],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 0,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 3,
+          "elapsed_ms": 2115.2729,
+          "observed": {
+            "original": {
+              "events": [],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 0,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 4,
+          "elapsed_ms": 1902.3589,
+          "observed": {
+            "original": {
+              "events": [],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 0,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 5,
+          "elapsed_ms": 1827.9237,
+          "observed": {
+            "original": {
+              "events": [],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 0,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 6,
+          "elapsed_ms": 1855.0417,
+          "observed": {
+            "original": {
+              "events": [],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 0,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 7,
+          "elapsed_ms": 1807.6095,
+          "observed": {
+            "original": {
+              "events": [],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 0,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 8,
+          "elapsed_ms": 1845.2368,
+          "observed": {
+            "original": {
+              "events": [],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 0,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 9,
+          "elapsed_ms": 1862.1903,
+          "observed": {
+            "original": {
+              "events": [],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 0,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 10,
+          "elapsed_ms": 1848.997,
+          "observed": {
+            "original": {
+              "events": [],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 0,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        }
+      ],
+      "statistics": {
+        "tp": 0,
+        "fn": 0,
+        "tn": 10,
+        "fp": 0,
+        "extra_events": 0,
+        "runs": 10,
+        "passed": 10,
+        "detection_percent": null,
+        "false_positive_percent": 0.0,
+        "timing_ms": {
+          "min": 1807.6095,
+          "mean": 1892.80777,
+          "median": 1858.616,
+          "p95": 2115.2729,
+          "max": 2115.2729,
+          "total": 18928.0777
+        }
+      }
+    },
+    "E1": {
+      "title": "U1 旋转角偏置",
+      "expected": {
+        "rotated": {
+          "events": [
+            "rotation:U1"
+          ],
+          "mapped": 106,
+          "verified_nets": 20,
+          "components": 22,
+          "pin1_checked": 25,
+          "pin": "U1.1",
+          "delta_deg": 90,
+          "from_deg": 90,
+          "to_deg": 180
+        }
+      },
+      "inputs_sha256": {
+        "reference": "08263d7c1fc9d2abc6d94cd798fdabb3f8b5538fc6e672610a442c668df179b2",
+        "cpl": "2e2e1bdf2eeeeecddf96870d4444bd37a3d9960d25e9568b2bd1f712fa95cdd5",
+        "gerber": "56bfa759e372c9e5a608f2d55c81c7366874a457b1439be8d80787fe82326961",
+        "rotated_cpl": "aa2edcd8a53e2c31f049013dc8a83e88ac473058f2991784061e5482ab97f576"
+      },
+      "runs": [
+        {
+          "trial": 1,
+          "elapsed_ms": 1845.8237,
+          "observed": {
+            "rotated": {
+              "events": [
+                "rotation:U1"
+              ],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25,
+              "pin": "U1.1",
+              "delta_deg": 90.0,
+              "from_deg": 90.0,
+              "to_deg": 180.0
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 2,
+          "elapsed_ms": 1878.7246,
+          "observed": {
+            "rotated": {
+              "events": [
+                "rotation:U1"
+              ],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25,
+              "pin": "U1.1",
+              "delta_deg": 90.0,
+              "from_deg": 90.0,
+              "to_deg": 180.0
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 3,
+          "elapsed_ms": 1967.7503,
+          "observed": {
+            "rotated": {
+              "events": [
+                "rotation:U1"
+              ],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25,
+              "pin": "U1.1",
+              "delta_deg": 90.0,
+              "from_deg": 90.0,
+              "to_deg": 180.0
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 4,
+          "elapsed_ms": 1883.3821,
+          "observed": {
+            "rotated": {
+              "events": [
+                "rotation:U1"
+              ],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25,
+              "pin": "U1.1",
+              "delta_deg": 90.0,
+              "from_deg": 90.0,
+              "to_deg": 180.0
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 5,
+          "elapsed_ms": 1803.9004,
+          "observed": {
+            "rotated": {
+              "events": [
+                "rotation:U1"
+              ],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25,
+              "pin": "U1.1",
+              "delta_deg": 90.0,
+              "from_deg": 90.0,
+              "to_deg": 180.0
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 6,
+          "elapsed_ms": 1837.8213,
+          "observed": {
+            "rotated": {
+              "events": [
+                "rotation:U1"
+              ],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25,
+              "pin": "U1.1",
+              "delta_deg": 90.0,
+              "from_deg": 90.0,
+              "to_deg": 180.0
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 7,
+          "elapsed_ms": 1858.6706,
+          "observed": {
+            "rotated": {
+              "events": [
+                "rotation:U1"
+              ],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25,
+              "pin": "U1.1",
+              "delta_deg": 90.0,
+              "from_deg": 90.0,
+              "to_deg": 180.0
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 8,
+          "elapsed_ms": 1835.2653,
+          "observed": {
+            "rotated": {
+              "events": [
+                "rotation:U1"
+              ],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25,
+              "pin": "U1.1",
+              "delta_deg": 90.0,
+              "from_deg": 90.0,
+              "to_deg": 180.0
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 9,
+          "elapsed_ms": 1873.4489,
+          "observed": {
+            "rotated": {
+              "events": [
+                "rotation:U1"
+              ],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25,
+              "pin": "U1.1",
+              "delta_deg": 90.0,
+              "from_deg": 90.0,
+              "to_deg": 180.0
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 10,
+          "elapsed_ms": 1835.1513,
+          "observed": {
+            "rotated": {
+              "events": [
+                "rotation:U1"
+              ],
+              "mapped": 106,
+              "verified_nets": 20,
+              "components": 22,
+              "pin1_checked": 25,
+              "pin": "U1.1",
+              "delta_deg": 90.0,
+              "from_deg": 90.0,
+              "to_deg": 180.0
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        }
+      ],
+      "statistics": {
+        "tp": 10,
+        "fn": 0,
+        "tn": 0,
+        "fp": 0,
+        "extra_events": 0,
+        "runs": 10,
+        "passed": 10,
+        "detection_percent": 100.0,
+        "false_positive_percent": null,
+        "timing_ms": {
+          "min": 1803.9004,
+          "mean": 1861.99385,
+          "median": 1852.24715,
+          "p95": 1967.7503,
+          "max": 1967.7503,
+          "total": 18619.9385
+        }
+      }
+    },
+    "E2": {
+      "title": "独立槽孔与缺槽对照",
+      "expected": {
+        "present": {
+          "events": [],
+          "distance_mm": 12.312224,
+          "minimum_mm": 10
+        },
+        "missing": {
+          "events": [
+            "missing_slot:S1",
+            "below_minimum:S1"
+          ],
+          "distance_mm": 8,
+          "minimum_mm": 10
+        }
+      },
+      "inputs_sha256": {
+        "case": "e476c1f02573173cfd0c0b99f386ffb44cfc1dacbe27a4e297e4b3fb453127ea",
+        "present": "466a29420ffa8b3f346a06453428812a20893a197fcc1927b0dedf6226949159",
+        "missing": "a427d3fb99c8792ae6460d7461cefe1c934a140eb0ca2531f575cc6131b95dd5"
+      },
+      "runs": [
+        {
+          "trial": 1,
+          "elapsed_ms": 2.4069,
+          "observed": {
+            "present": {
+              "events": [],
+              "distance_mm": 12.312224,
+              "minimum_mm": 10
+            },
+            "missing": {
+              "events": [
+                "missing_slot:S1",
+                "below_minimum:S1"
+              ],
+              "distance_mm": 8.0,
+              "minimum_mm": 10
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 2,
+          "elapsed_ms": 4.9626,
+          "observed": {
+            "present": {
+              "events": [],
+              "distance_mm": 12.312224,
+              "minimum_mm": 10
+            },
+            "missing": {
+              "events": [
+                "missing_slot:S1",
+                "below_minimum:S1"
+              ],
+              "distance_mm": 8.0,
+              "minimum_mm": 10
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 3,
+          "elapsed_ms": 4.118,
+          "observed": {
+            "present": {
+              "events": [],
+              "distance_mm": 12.312224,
+              "minimum_mm": 10
+            },
+            "missing": {
+              "events": [
+                "missing_slot:S1",
+                "below_minimum:S1"
+              ],
+              "distance_mm": 8.0,
+              "minimum_mm": 10
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 4,
+          "elapsed_ms": 2.2805,
+          "observed": {
+            "present": {
+              "events": [],
+              "distance_mm": 12.312224,
+              "minimum_mm": 10
+            },
+            "missing": {
+              "events": [
+                "missing_slot:S1",
+                "below_minimum:S1"
+              ],
+              "distance_mm": 8.0,
+              "minimum_mm": 10
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 5,
+          "elapsed_ms": 1.6054,
+          "observed": {
+            "present": {
+              "events": [],
+              "distance_mm": 12.312224,
+              "minimum_mm": 10
+            },
+            "missing": {
+              "events": [
+                "missing_slot:S1",
+                "below_minimum:S1"
+              ],
+              "distance_mm": 8.0,
+              "minimum_mm": 10
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 6,
+          "elapsed_ms": 2.0649,
+          "observed": {
+            "present": {
+              "events": [],
+              "distance_mm": 12.312224,
+              "minimum_mm": 10
+            },
+            "missing": {
+              "events": [
+                "missing_slot:S1",
+                "below_minimum:S1"
+              ],
+              "distance_mm": 8.0,
+              "minimum_mm": 10
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 7,
+          "elapsed_ms": 2.0339,
+          "observed": {
+            "present": {
+              "events": [],
+              "distance_mm": 12.312224,
+              "minimum_mm": 10
+            },
+            "missing": {
+              "events": [
+                "missing_slot:S1",
+                "below_minimum:S1"
+              ],
+              "distance_mm": 8.0,
+              "minimum_mm": 10
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 8,
+          "elapsed_ms": 1.8374,
+          "observed": {
+            "present": {
+              "events": [],
+              "distance_mm": 12.312224,
+              "minimum_mm": 10
+            },
+            "missing": {
+              "events": [
+                "missing_slot:S1",
+                "below_minimum:S1"
+              ],
+              "distance_mm": 8.0,
+              "minimum_mm": 10
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 9,
+          "elapsed_ms": 2.7033,
+          "observed": {
+            "present": {
+              "events": [],
+              "distance_mm": 12.312224,
+              "minimum_mm": 10
+            },
+            "missing": {
+              "events": [
+                "missing_slot:S1",
+                "below_minimum:S1"
+              ],
+              "distance_mm": 8.0,
+              "minimum_mm": 10
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 10,
+          "elapsed_ms": 1.3774,
+          "observed": {
+            "present": {
+              "events": [],
+              "distance_mm": 12.312224,
+              "minimum_mm": 10
+            },
+            "missing": {
+              "events": [
+                "missing_slot:S1",
+                "below_minimum:S1"
+              ],
+              "distance_mm": 8.0,
+              "minimum_mm": 10
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 1,
+            "fp": 0,
+            "extra_events": 0
+          }
+        }
+      ],
+      "statistics": {
+        "tp": 10,
+        "fn": 0,
+        "tn": 10,
+        "fp": 0,
+        "extra_events": 0,
+        "runs": 10,
+        "passed": 10,
+        "detection_percent": 100.0,
+        "false_positive_percent": 0.0,
+        "timing_ms": {
+          "min": 1.3774,
+          "mean": 2.53903,
+          "median": 2.1727,
+          "p95": 4.9626,
+          "max": 4.9626,
+          "total": 25.3903
+        }
+      }
+    },
+    "E3": {
+      "title": "真实 Gerber 顶层铜桥",
+      "expected": {
+        "bridged": {
+          "events": [
+            "short:DM4+DP4"
+          ],
+          "mapped": 106,
+          "verified_nets": 18,
+          "components": 21,
+          "pin1_checked": 25,
+          "pads": [
+            "U1.1",
+            "U1.2",
+            "USB5.2",
+            "USB5.3"
+          ],
+          "bridges_mm": [
+            [
+              13.54049,
+              -56.515
+            ]
+          ]
+        }
+      },
+      "inputs_sha256": {
+        "reference": "08263d7c1fc9d2abc6d94cd798fdabb3f8b5538fc6e672610a442c668df179b2",
+        "cpl": "2e2e1bdf2eeeeecddf96870d4444bd37a3d9960d25e9568b2bd1f712fa95cdd5",
+        "gerber": "56bfa759e372c9e5a608f2d55c81c7366874a457b1439be8d80787fe82326961",
+        "baseline": "1c7eb810b71765bdb267a525ef7542f6c74edd6401877b7c4f1d98f448bf4a79",
+        "bridge": "724b81f8398592b67232cfa27efdc68a9487639bacd829e25cbb55ffe4fb8eb0",
+        "bridged_gtl": "fb0687c10eaad0df7ddfd5fa710b59f7973440e6bb7140c2fb3d86b1dc0838ac",
+        "bridged_zip": "2c9e2c04fc17a0f448e248d131a74b76b42e3930b17e8ea86629a04a7d73b975"
+      },
+      "runs": [
+        {
+          "trial": 1,
+          "elapsed_ms": 2013.6481,
+          "observed": {
+            "bridged": {
+              "events": [
+                "short:DM4+DP4"
+              ],
+              "mapped": 106,
+              "verified_nets": 18,
+              "components": 21,
+              "pin1_checked": 25,
+              "bridges_mm": [
+                [
+                  13.54049,
+                  -56.515
+                ]
+              ],
+              "pads": [
+                "U1.1",
+                "U1.2",
+                "USB5.2",
+                "USB5.3"
+              ]
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 2,
+          "elapsed_ms": 1943.4395,
+          "observed": {
+            "bridged": {
+              "events": [
+                "short:DM4+DP4"
+              ],
+              "mapped": 106,
+              "verified_nets": 18,
+              "components": 21,
+              "pin1_checked": 25,
+              "bridges_mm": [
+                [
+                  13.54049,
+                  -56.515
+                ]
+              ],
+              "pads": [
+                "U1.1",
+                "U1.2",
+                "USB5.2",
+                "USB5.3"
+              ]
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 3,
+          "elapsed_ms": 1926.0525,
+          "observed": {
+            "bridged": {
+              "events": [
+                "short:DM4+DP4"
+              ],
+              "mapped": 106,
+              "verified_nets": 18,
+              "components": 21,
+              "pin1_checked": 25,
+              "bridges_mm": [
+                [
+                  13.54049,
+                  -56.515
+                ]
+              ],
+              "pads": [
+                "U1.1",
+                "U1.2",
+                "USB5.2",
+                "USB5.3"
+              ]
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 4,
+          "elapsed_ms": 1934.472,
+          "observed": {
+            "bridged": {
+              "events": [
+                "short:DM4+DP4"
+              ],
+              "mapped": 106,
+              "verified_nets": 18,
+              "components": 21,
+              "pin1_checked": 25,
+              "bridges_mm": [
+                [
+                  13.54049,
+                  -56.515
+                ]
+              ],
+              "pads": [
+                "U1.1",
+                "U1.2",
+                "USB5.2",
+                "USB5.3"
+              ]
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 5,
+          "elapsed_ms": 1911.2823,
+          "observed": {
+            "bridged": {
+              "events": [
+                "short:DM4+DP4"
+              ],
+              "mapped": 106,
+              "verified_nets": 18,
+              "components": 21,
+              "pin1_checked": 25,
+              "bridges_mm": [
+                [
+                  13.54049,
+                  -56.515
+                ]
+              ],
+              "pads": [
+                "U1.1",
+                "U1.2",
+                "USB5.2",
+                "USB5.3"
+              ]
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 6,
+          "elapsed_ms": 1931.7794,
+          "observed": {
+            "bridged": {
+              "events": [
+                "short:DM4+DP4"
+              ],
+              "mapped": 106,
+              "verified_nets": 18,
+              "components": 21,
+              "pin1_checked": 25,
+              "bridges_mm": [
+                [
+                  13.54049,
+                  -56.515
+                ]
+              ],
+              "pads": [
+                "U1.1",
+                "U1.2",
+                "USB5.2",
+                "USB5.3"
+              ]
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 7,
+          "elapsed_ms": 1924.6104,
+          "observed": {
+            "bridged": {
+              "events": [
+                "short:DM4+DP4"
+              ],
+              "mapped": 106,
+              "verified_nets": 18,
+              "components": 21,
+              "pin1_checked": 25,
+              "bridges_mm": [
+                [
+                  13.54049,
+                  -56.515
+                ]
+              ],
+              "pads": [
+                "U1.1",
+                "U1.2",
+                "USB5.2",
+                "USB5.3"
+              ]
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 8,
+          "elapsed_ms": 1888.8123,
+          "observed": {
+            "bridged": {
+              "events": [
+                "short:DM4+DP4"
+              ],
+              "mapped": 106,
+              "verified_nets": 18,
+              "components": 21,
+              "pin1_checked": 25,
+              "bridges_mm": [
+                [
+                  13.54049,
+                  -56.515
+                ]
+              ],
+              "pads": [
+                "U1.1",
+                "U1.2",
+                "USB5.2",
+                "USB5.3"
+              ]
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 9,
+          "elapsed_ms": 1902.7741,
+          "observed": {
+            "bridged": {
+              "events": [
+                "short:DM4+DP4"
+              ],
+              "mapped": 106,
+              "verified_nets": 18,
+              "components": 21,
+              "pin1_checked": 25,
+              "bridges_mm": [
+                [
+                  13.54049,
+                  -56.515
+                ]
+              ],
+              "pads": [
+                "U1.1",
+                "U1.2",
+                "USB5.2",
+                "USB5.3"
+              ]
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        },
+        {
+          "trial": 10,
+          "elapsed_ms": 1889.7002,
+          "observed": {
+            "bridged": {
+              "events": [
+                "short:DM4+DP4"
+              ],
+              "mapped": 106,
+              "verified_nets": 18,
+              "components": 21,
+              "pin1_checked": 25,
+              "bridges_mm": [
+                [
+                  13.54049,
+                  -56.515
+                ]
+              ],
+              "pads": [
+                "U1.1",
+                "U1.2",
+                "USB5.2",
+                "USB5.3"
+              ]
+            }
+          },
+          "score": {
+            "passed": true,
+            "tp": 1,
+            "fn": 0,
+            "tn": 0,
+            "fp": 0,
+            "extra_events": 0
+          }
+        }
+      ],
+      "diagram": "E3/bridge.svg",
+      "statistics": {
+        "tp": 10,
+        "fn": 0,
+        "tn": 0,
+        "fp": 0,
+        "extra_events": 0,
+        "runs": 10,
+        "passed": 10,
+        "detection_percent": 100.0,
+        "false_positive_percent": null,
+        "timing_ms": {
+          "min": 1888.8123,
+          "mean": 1926.65708,
+          "median": 1925.33145,
+          "p95": 2013.6481,
+          "max": 2013.6481,
+          "total": 19266.5708
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "present": {
+    "verdict": "equivalent",
+    "issues": [],
+    "case": {
+      "schema_version": 1,
+      "unit": "mm",
+      "board_mm": [
+        0,
+        0,
+        20,
+        16
+      ],
+      "electrodes": [
+        {
+          "id": "A",
+          "center": [
+            5,
+            8
+          ],
+          "radius": 1
+        },
+        {
+          "id": "B",
+          "center": [
+            15,
+            8
+          ],
+          "radius": 1
+        }
+      ],
+      "expected_slot": {
+        "id": "S1",
+        "start": [
+          10,
+          4
+        ],
+        "end": [
+          10,
+          12
+        ],
+        "diameter": 2
+      },
+      "minimum_path_mm": 10
+    },
+    "actual_slot": {
+      "diameter": 2.0,
+      "plated": false,
+      "kind": "slot",
+      "start": [
+        10.0,
+        4.0
+      ],
+      "end": [
+        10.0,
+        12.0
+      ]
+    },
+    "slot_tolerance_mm": 0.005,
+    "distance_mm": 12.312223896,
+    "margin_mm": 2.312223896,
+    "boundary_length_mm": 1.663113255,
+    "path_preview_mm": [
+      [
+        5.67372626,
+        7.26101899
+      ],
+      [
+        9.26101899,
+        3.32627374
+      ],
+      [
+        9.3460735,
+        3.24344192
+      ],
+      [
+        9.44034535,
+        3.17127407
+      ],
+      [
+        9.54250574,
+        3.11078742
+      ],
+      [
+        9.65111469,
+        3.06283457
+      ],
+      [
+        9.76464131,
+        3.02809142
+      ],
+      [
+        9.8814854,
+        3.00704769
+      ],
+      [
+        10.0,
+        3.0
+      ],
+      [
+        10.1185146,
+        3.00704769
+      ],
+      [
+        10.23535869,
+        3.02809142
+      ],
+      [
+        10.34888531,
+        3.06283457
+      ],
+      [
+        10.45749426,
+        3.11078742
+      ],
+      [
+        10.55965465,
+        3.17127407
+      ],
+      [
+        10.6539265,
+        3.24344192
+      ],
+      [
+        10.73898101,
+        3.32627374
+      ],
+      [
+        14.32627374,
+        7.26101899
+      ]
+    ]
+  },
+  "missing": {
+    "verdict": "different",
+    "issues": [
+      "missing_slot",
+      "below_minimum"
+    ],
+    "case": {
+      "schema_version": 1,
+      "unit": "mm",
+      "board_mm": [
+        0,
+        0,
+        20,
+        16
+      ],
+      "electrodes": [
+        {
+          "id": "A",
+          "center": [
+            5,
+            8
+          ],
+          "radius": 1
+        },
+        {
+          "id": "B",
+          "center": [
+            15,
+            8
+          ],
+          "radius": 1
+        }
+      ],
+      "expected_slot": {
+        "id": "S1",
+        "start": [
+          10,
+          4
+        ],
+        "end": [
+          10,
+          12
+        ],
+        "diameter": 2
+      },
+      "minimum_path_mm": 10
+    },
+    "actual_slot": null,
+    "slot_tolerance_mm": 0.005,
+    "distance_mm": 8.0,
+    "margin_mm": -2.0,
+    "boundary_length_mm": 0,
+    "path_preview_mm": [
+      [
+        6.0,
+        8.0
+      ],
+      [
+        14.0,
+        8.0
+      ]
+    ]
+  }
+}

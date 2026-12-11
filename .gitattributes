@@ -5,3 +5,4 @@ examples/*/connectivity/** text eol=lf
 examples/*/verification/** text eol=lf
 examples/isolation_slot/** text eol=lf
 examples/stage5/** text eol=lf
+examples/experiments/** text eol=lf

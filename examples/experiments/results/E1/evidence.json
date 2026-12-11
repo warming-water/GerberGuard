@@ -1,0 +1,105 @@
+{
+  "verdict": "different",
+  "connectivity": {
+    "islands": {
+      "top_copper": 28,
+      "bottom_copper": 3
+    },
+    "components": 22,
+    "cross_layer_components": 3,
+    "bridging_drills": 66,
+    "plated_drills": 66,
+    "nonplated_drills": 14
+  },
+  "network": {
+    "pads": 106,
+    "mapped": 106,
+    "coverage_percent": 100.0,
+    "named_pads": 104,
+    "mapped_named_pads": 104,
+    "named_nets": 20,
+    "verified_nets": 20,
+    "physical_components": 22,
+    "anchored_components": 22,
+    "shorts": 0,
+    "opens": 0,
+    "unmatched": 0,
+    "ambiguous": 0,
+    "unnamed": 2
+  },
+  "shorts": [],
+  "opens": [],
+  "unmatched": [],
+  "ambiguous": [],
+  "placement": {
+    "verdict": "different",
+    "xy_tolerance_mm": 0.005,
+    "angle_tolerance_deg": 0.1,
+    "parts": 25,
+    "rows": 25,
+    "matched": 25,
+    "pin1_checked": 25,
+    "rotation_errors": [
+      "U1"
+    ],
+    "different": [
+      "U1"
+    ],
+    "unresolved": [],
+    "missing": [],
+    "extra": []
+  },
+  "affected_parts": [
+    {
+      "ref": "U1",
+      "side": "T",
+      "expected_deg": 90.0,
+      "cpl": {
+        "line": 19,
+        "side": "T",
+        "rotation_deg": 180.0,
+        "footprint": "SOP-16_L10.0-W3.9-P1.27-LS6.0-BL",
+        "ref_mm": [
+          10.668,
+          -52.705
+        ],
+        "mid_mm": [
+          10.668,
+          -52.705
+        ],
+        "pad_mm": [
+          13.54,
+          -57.15
+        ]
+      },
+      "rotation_delta_deg": 90.0,
+      "origin_mm": [
+        10.668,
+        -52.705
+      ],
+      "issues": [
+        "rotation"
+      ],
+      "pin1": {
+        "pad": "U1.1",
+        "expected_mm": [
+          13.54074,
+          -57.15
+        ],
+        "recorded_mm": [
+          13.54,
+          -57.15
+        ],
+        "recorded_error_mm": 0.00074,
+        "recorded_delta_deg": -0.006728771,
+        "expected_direction_deg": -57.125991293,
+        "projected_mm": [
+          15.113,
+          -49.83226
+        ],
+        "projected_delta_deg": 90.0,
+        "projected_error_mm": 7.484739155
+      }
+    }
+  ]
+}

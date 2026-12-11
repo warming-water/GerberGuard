@@ -1,0 +1,49 @@
+{
+  "verdict": "equivalent",
+  "connectivity": {
+    "islands": {
+      "top_copper": 28,
+      "bottom_copper": 3
+    },
+    "components": 22,
+    "cross_layer_components": 3,
+    "bridging_drills": 66,
+    "plated_drills": 66,
+    "nonplated_drills": 14
+  },
+  "network": {
+    "pads": 106,
+    "mapped": 106,
+    "coverage_percent": 100.0,
+    "named_pads": 104,
+    "mapped_named_pads": 104,
+    "named_nets": 20,
+    "verified_nets": 20,
+    "physical_components": 22,
+    "anchored_components": 22,
+    "shorts": 0,
+    "opens": 0,
+    "unmatched": 0,
+    "ambiguous": 0,
+    "unnamed": 2
+  },
+  "shorts": [],
+  "opens": [],
+  "unmatched": [],
+  "ambiguous": [],
+  "placement": {
+    "verdict": "equivalent",
+    "xy_tolerance_mm": 0.005,
+    "angle_tolerance_deg": 0.1,
+    "parts": 25,
+    "rows": 25,
+    "matched": 25,
+    "pin1_checked": 25,
+    "rotation_errors": [],
+    "different": [],
+    "unresolved": [],
+    "missing": [],
+    "extra": []
+  },
+  "affected_parts": []
+}

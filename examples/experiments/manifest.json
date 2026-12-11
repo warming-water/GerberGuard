@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "suite": "GerberGuard-E0-E3-v1",
+  "sha256": {
+    "reference": "08263d7c1fc9d2abc6d94cd798fdabb3f8b5538fc6e672610a442c668df179b2",
+    "cpl": "2e2e1bdf2eeeeecddf96870d4444bd37a3d9960d25e9568b2bd1f712fa95cdd5",
+    "gerber": "56bfa759e372c9e5a608f2d55c81c7366874a457b1439be8d80787fe82326961",
+    "baseline": "1c7eb810b71765bdb267a525ef7542f6c74edd6401877b7c4f1d98f448bf4a79",
+    "bridge": "724b81f8398592b67232cfa27efdc68a9487639bacd829e25cbb55ffe4fb8eb0",
+    "case": "e476c1f02573173cfd0c0b99f386ffb44cfc1dacbe27a4e297e4b3fb453127ea",
+    "present": "466a29420ffa8b3f346a06453428812a20893a197fcc1927b0dedf6226949159",
+    "missing": "a427d3fb99c8792ae6460d7461cefe1c934a140eb0ca2531f575cc6131b95dd5",
+    "rotated_cpl": "aa2edcd8a53e2c31f049013dc8a83e88ac473058f2991784061e5482ab97f576",
+    "bridged_gtl": "fb0687c10eaad0df7ddfd5fa710b59f7973440e6bb7140c2fb3d86b1dc0838ac",
+    "bridged_zip": "2c9e2c04fc17a0f448e248d131a74b76b42e3930b17e8ea86629a04a7d73b975"
+  },
+  "cases": {
+    "E0": {
+      "title": "USB 拓展坞原板",
+      "expected": {"original": {"events": [], "mapped": 106, "verified_nets": 20, "components": 22, "pin1_checked": 25}}
+    },
+    "E1": {
+      "title": "U1 旋转角偏置",
+      "expected": {"rotated": {"events": ["rotation:U1"], "mapped": 106, "verified_nets": 20, "components": 22, "pin1_checked": 25, "pin": "U1.1", "delta_deg": 90, "from_deg": 90, "to_deg": 180}}
+    },
+    "E2": {
+      "title": "独立槽孔与缺槽对照",
+      "expected": {
+        "present": {"events": [], "distance_mm": 12.312224, "minimum_mm": 10},
+        "missing": {"events": ["missing_slot:S1", "below_minimum:S1"], "distance_mm": 8, "minimum_mm": 10}
+      }
+    },
+    "E3": {
+      "title": "真实 Gerber 顶层铜桥",
+      "expected": {"bridged": {"events": ["short:DM4+DP4"], "mapped": 106, "verified_nets": 18, "components": 21, "pin1_checked": 25, "pads": ["U1.1", "U1.2", "USB5.2", "USB5.3"], "bridges_mm": [[13.54049, -56.515]]}}
+    }
+  }
+}
