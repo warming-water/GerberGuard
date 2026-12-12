@@ -38,6 +38,38 @@ def sample(pads, top, bottom=(), drills=()):
     return reference, physical
 
 
+def test_canvas_offset_moves_outline_pads_and_round_cutouts_together():
+    drill = dict(kind="hole", at=[6, 7], diameter=0.8, plated=False)
+    ref, physical = sample([pad(1, 2)], [block(2)], drills=[drill])
+    offset = ref["coordinate_system"]["canvas_origin_offset"]
+    offset.update(offsetX=100, offsetY=-50)
+    rect = ref["outline"]["polylines"][0]
+    rect[1] += 100
+    rect[2] -= 50
+    anchor = ref["components"][0]["pads"][0]
+    anchor["x"] += 100
+    anchor["y"] -= 50
+    circle = ["CIRCLE", 6/MIL_MM + 100, 7/MIL_MM - 50, 0.4/MIL_MM]
+    ref["outline"]["cutouts"] = [circle]
+    result = compare(ref, physical)
+    assert result["verdict"] == "equivalent"
+    assert result["alignment"]["translation_mm"] == [-2.54, 1.27]
+    assert result["alignment"]["round_cutout_drills"] == [1]
+    assert result["pad_mappings"][0]["xy_mm"] == [2, 4]
+    offset["offsetX"] += 1
+    with pytest.raises(ValueError, match="extent mismatch"):
+        compare(ref, physical)
+
+
+@pytest.mark.parametrize("plated,diameter,repeat", [(True, 0.8, 1), (False, 0.6, 1), (False, 0.8, 2)])
+def test_round_cutouts_require_distinct_matching_nonplated_holes(plated, diameter, repeat):
+    drill = dict(kind="hole", at=[6, 7], diameter=diameter, plated=plated)
+    ref, physical = sample([pad(1, 2)], [block(2)], drills=[drill])
+    ref["outline"]["cutouts"] = [["CIRCLE", 6/MIL_MM, 7/MIL_MM, 0.4/MIL_MM]] * repeat
+    with pytest.raises(ValueError, match="NPTH"):
+        compare(ref, physical)
+
+
 def test_layer_aware_matching_duplicate_pad_numbers_and_isolated_unnamed():
     result = compare(*sample([pad(1, 2), pad(1, 2, "B", 2), pad(2, 5, None)],
                              [block(2), block(5)], [block(2)]))

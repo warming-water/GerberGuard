@@ -29,6 +29,8 @@ def evidence(partitions):
 
 def render_report(report):
     s, transform = report["summary"], report["alignment"]
+    dx, dy = transform["translation_mm"]
+    origin = f"按画布原点平移 ({dx}, {dy}) mm。" if dx or dy else "沿用原点和轴向。"
     pads = report["pad_mappings"]
     layers = Counter(p["layer"] for p in pads)
     by_id = {p["pad"]: p for p in pads}
@@ -77,7 +79,7 @@ def render_report(report):
 
     lines.extend([
         "", "## 映射方法与适用范围", "",
-        f'- PCB 数据坐标乘以 {transform["mm_per_mil"]} 转为毫米，沿用原点和轴向。'
+        f'- PCB 数据坐标乘以 {transform["mm_per_mil"]} 转为毫米，{origin}'
         f'两份板框外接矩形的最大边界偏差为 {transform["max_bounds_error_mm"]:.9f} mm，'
         f'允许值为 {transform["bounds_tolerance_mm"]} mm。',
         '- 表贴焊盘按指定层的中心点与剩余铜区相交定位。底层按相同顶视坐标处理。',

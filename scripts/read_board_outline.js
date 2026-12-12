@@ -13,7 +13,7 @@ for (const line of source.split(/\r?\n/)) {
     if (!["POLY", "LINE", "ARC", "FILL"].includes(header.type)) continue;
     const item = JSON.parse(line.slice(split + 2).replace(/\|$/, ""));
     if (item.layerId === 11) {
-        if (header.type !== "POLY" || item.polyType !== "BOARD_OUTLINE") {
+        if (header.type !== "POLY" || !["NORMAL", "BOARD_OUTLINE"].includes(item.polyType)) {
             throw Error("Unsupported outline primitive");
         }
         outline.polylines.push(item.path);

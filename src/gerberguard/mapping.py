@@ -21,17 +21,47 @@ def area(polygons):
     return shape
 
 
-def alignment(reference, physical):
-    """Check the shared data origin against both independent board extents."""
-    if reference["schema_version"] != 1 or physical["schema_version"] != 1:
-        raise ValueError("expected schema version 1 for both inputs")
+def canvas_translation(reference):
+    """The EDA API uses data coordinates. Gerber and CPL use the canvas origin."""
     system = reference["coordinate_system"]
     offset = system["canvas_origin_offset"]
+    values = [offset["offsetX"], offset["offsetY"]]
     if (system["unit"] != "mil" or system["origin"] != "pcb_data_origin"
-            or offset["offsetX"] != 0 or offset["offsetY"] != 0 or physical["unit"] != "mm"
+            or any(type(v) not in (int, float) or not isfinite(v) for v in values)):
+        raise ValueError("invalid PCB units or canvas origin")
+    return [round(-v * MIL_MM, 9) or 0 for v in values]
+
+
+def match_round_cutouts(circles, drills, translation):
+    """Verify design circles against distinct non-plated Excellon hits."""
+    matched = []
+    for _, x, y, radius in circles:
+        center = [x * MIL_MM + translation[0], y * MIL_MM + translation[1]]
+        diameter = 2 * radius * MIL_MM
+        candidates = [d["drill_index"] for d in drills
+                      if d["kind"] == "hole" and d["plated"] is False
+                      and dist(center, d["at"]) <= DRILL_TOL_MM
+                      and abs(diameter - d["diameter"]) <= DRILL_TOL_MM]
+        if len(candidates) != 1 or candidates[0] in matched:
+            raise ValueError("round cutout requires one distinct matching NPTH drill")
+        matched.append(candidates[0])
+    return matched
+
+
+def alignment(reference, physical):
+    """Validate the declared origin against independent manufacturing geometry."""
+    if reference["schema_version"] != 1 or physical["schema_version"] != 1:
+        raise ValueError("expected schema version 1 for both inputs")
+    if (physical["unit"] != "mm"
             or physical["axes"] != "manufacturing X right, Y up; original origin retained"):
-        raise ValueError("unsupported units, axes or origin offset")
-    expected = reference_bounds(reference["outline"], MIL_MM)
+        raise ValueError("unsupported manufacturing units or axes")
+    translation = canvas_translation(reference)
+
+    def canvas_bounds(outline):
+        bounds = reference_bounds(outline, MIL_MM)
+        return [value + shift for value, shift in zip(bounds, translation * 2, strict=True)]
+
+    expected = canvas_bounds(reference["outline"])
     profile = area(physical["board_polygons_mm"])
     actual = profile.bounds
     if not all(map(isfinite, expected)):
@@ -42,12 +72,17 @@ def alignment(reference, physical):
     details = {}
     slots = physical.get("edge_slots_mm", [])
     cutouts = reference["outline"].get("cutouts", [])
+    circles = [path for path in cutouts if path[0] == "CIRCLE"]
+    if circles:
+        details["round_cutout_drills"] = match_round_cutouts(
+            circles, physical["drill_contacts"], translation)
+        cutouts = [path for path in cutouts if path[0] != "CIRCLE"]
     if slots or cutouts:
         paths = reference["outline"]["polylines"]
         if (len(slots) != 1 or len(cutouts) != 1 or len(paths) != 1 or paths[0][0] != "R"
                 or len(cutouts[0]) != 7 or cutouts[0][0] != "R" or cutouts[0][5:] != [0, 0]):
             raise ValueError("expected matching rectangular edge slot and board")
-        slot = reference_bounds({"lines": [], "arcs": [], "polylines": cutouts}, MIL_MM)
+        slot = canvas_bounds({"lines": [], "arcs": [], "polylines": cutouts})
         diff = max(abs(a-b) for a, b in zip(slot, slots[0], strict=True))
         if not all(map(isfinite, slot)) or diff > OUTLINE_TOL_MM:
             raise ValueError("edge slot mismatch")
@@ -62,11 +97,11 @@ def alignment(reference, physical):
         deviation = spec.boundary.hausdorff_distance(profile.boundary)
         if not isfinite(deviation) or deviation > OUTLINE_TOL_MM:
             raise ValueError("edge slot profile mismatch")
-        details = {"edge_slot_mm": slots[0], "slot_error_mm": round(diff, 9),
-                   "profile_error_mm": round(deviation, 9)}
+        details.update(edge_slot_mm=slots[0], slot_error_mm=round(diff, 9),
+                       profile_error_mm=round(deviation, 9))
     return {
         **details,
-        "mm_per_mil": MIL_MM, "translation_mm": [0, 0], "mirror_y": False,
+        "mm_per_mil": MIL_MM, "translation_mm": translation, "mirror_y": False,
         "reference_bounds_mm": [round(x, 9) for x in expected],
         "physical_bounds_mm": list(actual), "max_bounds_error_mm": round(error, 9),
         "bounds_tolerance_mm": OUTLINE_TOL_MM, "drill_center_tolerance_mm": DRILL_TOL_MM,
@@ -188,7 +223,8 @@ def map_pads(reference, physical):
         seen[ref, number] += 1
         suffix = f"#{seen[ref, number]}" if counts[ref, number] > 1 else ""
         layer = roles.get(pad["layer"], "unknown")
-        coords = [round(pad[k] * MIL_MM, 9) for k in ("x", "y")]
+        coords = [round(pad[k] * MIL_MM + shift, 9)
+                  for k, shift in zip("xy", transform["translation_mm"], strict=True)]
         if not all(map(isfinite, coords)):
             raise ValueError("nonfinite pad anchor")
         match = index.match(Point(coords), layer)

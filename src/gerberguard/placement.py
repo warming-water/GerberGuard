@@ -4,7 +4,7 @@ import csv
 from io import StringIO
 from math import atan2, cos, degrees, dist, isfinite, radians, sin
 
-from gerberguard.mapping import MIL_MM
+from gerberguard.mapping import MIL_MM, canvas_translation
 
 XY_TOL = 0.005  # mm, CAD and TSV quantization
 ANGLE_TOL = 0.1  # degrees
@@ -55,17 +55,17 @@ def delta(angle):
     return round((angle + 180) % 360 - 180, 9) or 0.0
 
 
-def anchor(obj):
-    return [round(number(obj[k]) * MIL_MM, 9) for k in ("x", "y")]
+def anchor(obj, translation):
+    return [round(number(obj[k]) * MIL_MM + shift, 9) for k, shift in zip("xy", translation, strict=True)]
 
 
 def bearing(origin, target):
     return degrees(atan2(target[1] - origin[1], target[0] - origin[0]))
 
 
-def check_part(part, row, side):
+def check_part(part, row, side, translation=(0, 0)):
     ref = part["ref"]
-    origin = anchor(part)
+    origin = anchor(part, translation)
     rotation = round(number(part["rotation_deg"]), 9) % 360
     offset = delta(row["rotation_deg"] - rotation)
     issues = []
@@ -81,11 +81,11 @@ def check_part(part, row, side):
         if condition:
             issues.append(problem)
     pins = [p for p in part["pads"] if p["number"] == "1"]
-    if len(pins) != 1 or dist(origin, anchor(pins[0])) <= XY_TOL:
+    if len(pins) != 1 or dist(origin, anchor(pins[0], translation)) <= XY_TOL:
         issues.append("pin1_unresolved")
         return result
 
-    pin = anchor(pins[0])
+    pin = anchor(pins[0], translation)
     # Pad X/Y is an independent field. Changing only Rotation must not move this evidence.
     recorded = row["pad_mm"]
     error = dist(pin, recorded)
@@ -130,7 +130,9 @@ def check_placement(reference, rows):
     parts = {part["ref"]: part for part in reference["components"]}
     if not parts or len(parts) != len(reference["components"]):
         raise ValueError("empty PCB or duplicate designators")
-    checks = [check_part(part, rows[ref], sides[part["layer"]]) for ref, part in parts.items() if ref in rows]
+    translation = canvas_translation(reference)
+    checks = [check_part(part, rows[ref], sides[part["layer"]], translation)
+              for ref, part in parts.items() if ref in rows]
     missing, extra = sorted(parts.keys() - rows.keys()), sorted(rows.keys() - parts.keys())
     differences = [p["ref"] for p in checks if any(i != "pin1_unresolved" for i in p["issues"])]
     unresolved = [p["ref"] for p in checks if "pin1_unresolved" in p["issues"]]

@@ -28,6 +28,19 @@ def test_real_cpl_matches_pin_one_on_both_sides():
     assert max(abs(p["pin1"]["recorded_delta_deg"]) for p in report["checks"]) < 0.067
 
 
+def test_canvas_translation_applies_to_both_sides_and_preserves_rotation_control():
+    ref = json.loads(PCB)
+    ref["coordinate_system"]["canvas_origin_offset"].update(offsetX=120.5, offsetY=-80.25)
+    for part in ref["components"]:
+        for anchor in [part, *part["pads"]]:
+            anchor["x"] += 120.5
+            anchor["y"] -= 80.25
+    rows = parse_cpl(CPL)
+    assert check_placement(ref, rows) == check(rows)
+    changed = parse_cpl(rotated_copy(CPL, "U1"))
+    assert check_placement(ref, changed)["rotation_errors"] == ["U1"]
+
+
 def test_u1_change_is_one_cell_and_locates_pin_one():
     changed = rotated_copy(CPL, "U1")
     def cells(data):
